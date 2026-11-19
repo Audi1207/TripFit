@@ -1,63 +1,87 @@
-﻿destination_id,destination_name,region_name,province,administrative_city_regency,category,ticket_price_rp,rating,main_food_price_min_rp,main_food_price_max_rp
-1,Taman Nasional Komodo,Labuan Bajo,Nusa Tenggara Timur,Labuan Bajo,Hiburan & Rekreasi,50000,4.6,,
-2,Goa Batu Cermin,Labuan Bajo,Nusa Tenggara Timur,Labuan Bajo,Alam & Pegunungan,25000,4.4,,
-3,Gua Rangko,Labuan Bajo,Nusa Tenggara Timur,Labuan Bajo,Alam & Pegunungan,20000,4.4,,
-4,Pulau Kelor,Labuan Bajo,Nusa Tenggara Timur,Labuan Bajo,Pantai & Bahari,10000,4.9,,
-5,Keraton Yogyakarta,Yogyakarta,DI Yogyakarta,Kota Yogyakarta,Budaya & Sejarah,25000,4.7,,
-6,Tamansari,Yogyakarta,DI Yogyakarta,Kota Yogyakarta,Budaya & Sejarah,15000,4.6,,
-7,Museum Sonobudoyo,Yogyakarta,DI Yogyakarta,Kota Yogyakarta,Budaya & Sejarah,10000,4.8,,
-8,Candi Prambanan,Yogyakarta,DI Yogyakarta,Sleman,Budaya & Sejarah,50000,4.7,,
-9,Tebing Breksi,Yogyakarta,DI Yogyakarta,Sleman,Alam & Pegunungan,10000,4.5,,
-10,Museum Angkut,Malang Raya,Jawa Timur,Kota Batu,Budaya & Sejarah,130000,4.7,,
-11,Jatim Park 1,Malang Raya,Jawa Timur,Kota Batu,Hiburan & Rekreasi,120000,4.5,,
-12,Selecta,Malang Raya,Jawa Timur,Kota Batu,Hiburan & Rekreasi,50000,4.5,,
-13,Coban Rondo,Malang Raya,Jawa Timur,Kabupaten Malang,Alam & Pegunungan,35000,4.5,,
-14,Pantai Balekambang,Malang Raya,Jawa Timur,Kabupaten Malang,Pantai & Bahari,15000,4.4,,
-15,Taman Panorama & Lobang Jepang,Bukittinggi,Sumatera Barat,Bukittinggi,Budaya & Sejarah,20000,4.6,,
-16,Taman Marga Satwa Kinantan,Bukittinggi,Sumatera Barat,Bukittinggi,Hiburan & Rekreasi,20000,4.5,,
-17,Benteng Fort de Kock,Bukittinggi,Sumatera Barat,Bukittinggi,Budaya & Sejarah,20000,4.5,,
-18,Museum Rumah Kelahiran Bung Hatta,Bukittinggi,Sumatera Barat,Bukittinggi,Budaya & Sejarah,5000,4.8,,
-19,Janjang Koto Gadang,Bukittinggi,Sumatera Barat,Agam,Alam & Pegunungan,10000,4.4,,
-20,Taman Hiburan Pantai Kenjeran,Surabaya,Jawa Timur,Surabaya,Pantai & Bahari,20000,4.3,,
-21,Museum Sepuluh Nopember,Surabaya,Jawa Timur,Surabaya,Budaya & Sejarah,5000,4.7,,
-22,Museum Dr. Soetomo,Surabaya,Jawa Timur,Surabaya,Budaya & Sejarah,5000,4.7,,
-23,Museum Pendidikan,Surabaya,Jawa Timur,Surabaya,Budaya & Sejarah,5000,4.8,,
-24,Museum Surabaya Gedung Siola,Surabaya,Jawa Timur,Surabaya,Budaya & Sejarah,0,4.6,,
-25,Museum Aceh,Banda Aceh,Aceh,Banda Aceh,Budaya & Sejarah,5000,4.6,,
-26,Museum Tsunami Aceh,Banda Aceh,Aceh,Banda Aceh,Budaya & Sejarah,15000,4.6,,
-27,PLTD Apung,Banda Aceh,Aceh,Banda Aceh,Budaya & Sejarah,5000,4.6,,
-28,Kapal di Atas Rumah,Banda Aceh,Aceh,Aceh Besar,Budaya & Sejarah,0,4.5,,
-29,Gunongan,Banda Aceh,Aceh,Banda Aceh,Budaya & Sejarah,0,4.6,,
-30,Lawang Sewu,Semarang,Jawa Tengah,Semarang,Budaya & Sejarah,40000,4.6,,
-31,Goa Kreo,Semarang,Jawa Tengah,Semarang,Hiburan & Rekreasi,10000,4.3,,
-32,Kota Lama,Semarang,Jawa Tengah,Semarang,Budaya & Sejarah,0,4.8,,
-33,Museum Kota Lama,Semarang,Jawa Tengah,Semarang,Budaya & Sejarah,10000,4.6,,
-34,Semarang Zoo,Semarang,Jawa Tengah,Semarang,Hiburan & Rekreasi,25000,4,,
-35,Kebun Raya Bogor,Bogor,Jawa Barat,Kota Bogor,Alam & Pegunungan,50000,4.7,,
-36,Curug Ciherang,Bogor,Jawa Barat,Kabupaten Bogor,Alam & Pegunungan,25000,4.4,,
-37,Taman Safari Indonesia,Bogor,Jawa Barat,Kabupaten Bogor,Hiburan & Rekreasi,240000,4.7,,
-38,The Jungle Waterpark,Bogor,Jawa Barat,Kota Bogor,Hiburan & Rekreasi,85000,4.5,,
-39,Situ Gede,Bogor,Jawa Barat,Kota Bogor,Alam & Pegunungan,10000,4.4,,
-40,Taman Nasional Bunaken,Manado,Sulawesi Utara,Manado,Pantai & Bahari,50000,4.6,,
-41,Museum Negeri Provinsi Sulawesi Utara,Manado,Sulawesi Utara,Manado,Budaya & Sejarah,5000,4.3,,
-42,Pantai Malalayang,Manado,Sulawesi Utara,Manado,Pantai & Bahari,5000,4.4,,
-43,Pulau Siladen,Manado,Sulawesi Utara,Manado,Pantai & Bahari,50000,4.7,,
-44,Gunung Tumpa,Manado,Sulawesi Utara,Manado,Alam & Pegunungan,5000,4.6,,
-45,Monumen Nasional,Jakarta,DKI Jakarta,Jakarta Pusat,Budaya & Sejarah,15000,4.6,,
-46,Museum Nasional,Jakarta,DKI Jakarta,Jakarta Pusat,Budaya & Sejarah,10000,4.7,,
-47,Museum Bank Indonesia,Jakarta,DKI Jakarta,Jakarta Barat,Budaya & Sejarah,0,4.7,,
-48,Taman Mini Indonesia Indah,Jakarta,DKI Jakarta,Jakarta Timur,Budaya & Sejarah,25000,4.6,,
-49,Kebun Binatang Ragunan,Jakarta,DKI Jakarta,Jakarta Selatan,Hiburan & Rekreasi,4000,4.5,,
-50,Pantai Pede,Labuan Bajo,Nusa Tenggara Timur,Labuan Bajo,Pantai & Bahari,0,3.8,,
-51,Pusat Kuliner Kampung Ujung,Labuan Bajo,Nusa Tenggara Timur,Kabupaten Manggarai Barat,Kuliner,0,4.6,25000,200000
-52,Kawasan Gudeg Wijilan,Yogyakarta,DI Yogyakarta,Kota Yogyakarta,Kuliner,0,,20000,65000
-53,Pasar Oro-Oro Dowo,Malang Raya,Jawa Timur,Kota Malang,Kuliner,0,4.7,15000,60000
-54,Pasar Atom,Surabaya,Jawa Timur,Kota Surabaya,Kuliner,0,4.5,12000,100000
-55,Pasar Semawis,Semarang,Jawa Tengah,Kota Semarang,Kuliner,0,,15000,100000
-56,Pasar Peunayong,Banda Aceh,Aceh,Kota Banda Aceh,Kuliner,0,,15000,100000
-57,Masjid Gedhe Kauman,Yogyakarta,DI Yogyakarta,Kota Yogyakarta,Religi,0,4.8,,
-58,Masjid Nasional Al-Akbar,Surabaya,Jawa Timur,Kota Surabaya,Religi,0,4.9,,
-59,Masjid Raya Baiturrahman,Banda Aceh,Aceh,Kota Banda Aceh,Religi,0,4.9,,
-60,Masjid Agung Jawa Tengah,Semarang,Jawa Tengah,Kota Semarang,Religi,0,4.7,,
-61,Masjid Istiqlal,Jakarta,DKI Jakarta,Kota Jakarta Pusat,Religi,0,4.8,,
-62,Klenteng Ban Hin Kiong,Manado,Sulawesi Utara,Kota Manado,Religi,0,4.6,,
+﻿destination_id,destination_name,region_name,province,administrative_city_regency,category,ticket_price_rp,rating,main_food_price_min_rp,main_food_price_max_rp,address,food_specialty,google_review_count,review_summary,data_notes,data_source_status
+1,Taman Nasional Komodo,Labuan Bajo,Nusa Tenggara Timur,Labuan Bajo,Hiburan & Rekreasi,50000,4.6,,,,,,,,
+2,Goa Batu Cermin,Labuan Bajo,Nusa Tenggara Timur,Labuan Bajo,Alam & Pegunungan,25000,4.4,,,,,,,,
+3,Gua Rangko,Labuan Bajo,Nusa Tenggara Timur,Labuan Bajo,Alam & Pegunungan,20000,4.4,,,,,,,,
+4,Pulau Kelor,Labuan Bajo,Nusa Tenggara Timur,Labuan Bajo,Pantai & Bahari,10000,4.9,,,,,,,,
+5,Keraton Yogyakarta,Yogyakarta,DI Yogyakarta,Kota Yogyakarta,Budaya & Sejarah,25000,4.7,,,,,,,,
+6,Tamansari,Yogyakarta,DI Yogyakarta,Kota Yogyakarta,Budaya & Sejarah,15000,4.6,,,,,,,,
+7,Museum Sonobudoyo,Yogyakarta,DI Yogyakarta,Kota Yogyakarta,Budaya & Sejarah,10000,4.8,,,,,,,,
+8,Candi Prambanan,Yogyakarta,DI Yogyakarta,Sleman,Budaya & Sejarah,50000,4.7,,,,,,,,
+9,Tebing Breksi,Yogyakarta,DI Yogyakarta,Sleman,Alam & Pegunungan,10000,4.5,,,,,,,,
+10,Museum Angkut,Malang Raya,Jawa Timur,Kota Batu,Budaya & Sejarah,130000,4.7,,,,,,,,
+11,Jatim Park 1,Malang Raya,Jawa Timur,Kota Batu,Hiburan & Rekreasi,120000,4.5,,,,,,,,
+12,Selecta,Malang Raya,Jawa Timur,Kota Batu,Hiburan & Rekreasi,50000,4.5,,,,,,,,
+13,Coban Rondo,Malang Raya,Jawa Timur,Kabupaten Malang,Alam & Pegunungan,35000,4.5,,,,,,,,
+14,Pantai Balekambang,Malang Raya,Jawa Timur,Kabupaten Malang,Pantai & Bahari,15000,4.4,,,,,,,,
+15,Taman Panorama & Lobang Jepang,Bukittinggi,Sumatera Barat,Bukittinggi,Budaya & Sejarah,20000,4.6,,,,,,,,
+16,Taman Marga Satwa Kinantan,Bukittinggi,Sumatera Barat,Bukittinggi,Hiburan & Rekreasi,20000,4.5,,,,,,,,
+17,Benteng Fort de Kock,Bukittinggi,Sumatera Barat,Bukittinggi,Budaya & Sejarah,20000,4.5,,,,,,,,
+18,Museum Rumah Kelahiran Bung Hatta,Bukittinggi,Sumatera Barat,Bukittinggi,Budaya & Sejarah,5000,4.8,,,,,,,,
+19,Janjang Koto Gadang,Bukittinggi,Sumatera Barat,Agam,Alam & Pegunungan,10000,4.4,,,,,,,,
+20,Taman Hiburan Pantai Kenjeran,Surabaya,Jawa Timur,Surabaya,Pantai & Bahari,20000,4.3,,,,,,,,
+21,Museum Sepuluh Nopember,Surabaya,Jawa Timur,Surabaya,Budaya & Sejarah,5000,4.7,,,,,,,,
+22,Museum Dr. Soetomo,Surabaya,Jawa Timur,Surabaya,Budaya & Sejarah,5000,4.7,,,,,,,,
+23,Museum Pendidikan,Surabaya,Jawa Timur,Surabaya,Budaya & Sejarah,5000,4.8,,,,,,,,
+24,Museum Surabaya Gedung Siola,Surabaya,Jawa Timur,Surabaya,Budaya & Sejarah,0,4.6,,,,,,,,
+25,Museum Aceh,Banda Aceh,Aceh,Banda Aceh,Budaya & Sejarah,5000,4.6,,,,,,,,
+26,Museum Tsunami Aceh,Banda Aceh,Aceh,Banda Aceh,Budaya & Sejarah,15000,4.6,,,,,,,,
+27,PLTD Apung,Banda Aceh,Aceh,Banda Aceh,Budaya & Sejarah,5000,4.6,,,,,,,,
+28,Kapal di Atas Rumah,Banda Aceh,Aceh,Aceh Besar,Budaya & Sejarah,0,4.5,,,,,,,,
+29,Gunongan,Banda Aceh,Aceh,Banda Aceh,Budaya & Sejarah,0,4.6,,,,,,,,
+30,Lawang Sewu,Semarang,Jawa Tengah,Semarang,Budaya & Sejarah,40000,4.6,,,,,,,,
+31,Goa Kreo,Semarang,Jawa Tengah,Semarang,Hiburan & Rekreasi,10000,4.3,,,,,,,,
+32,Kota Lama,Semarang,Jawa Tengah,Semarang,Budaya & Sejarah,0,4.8,,,,,,,,
+33,Museum Kota Lama,Semarang,Jawa Tengah,Semarang,Budaya & Sejarah,10000,4.6,,,,,,,,
+34,Semarang Zoo,Semarang,Jawa Tengah,Semarang,Hiburan & Rekreasi,25000,4.0,,,,,,,,
+35,Kebun Raya Bogor,Bogor,Jawa Barat,Kota Bogor,Alam & Pegunungan,50000,4.7,,,,,,,,
+36,Curug Ciherang,Bogor,Jawa Barat,Kabupaten Bogor,Alam & Pegunungan,25000,4.4,,,,,,,,
+37,Taman Safari Indonesia,Bogor,Jawa Barat,Kabupaten Bogor,Hiburan & Rekreasi,240000,4.7,,,,,,,,
+38,The Jungle Waterpark,Bogor,Jawa Barat,Kota Bogor,Hiburan & Rekreasi,85000,4.5,,,,,,,,
+39,Situ Gede,Bogor,Jawa Barat,Kota Bogor,Alam & Pegunungan,10000,4.4,,,,,,,,
+40,Taman Nasional Bunaken,Manado,Sulawesi Utara,Manado,Pantai & Bahari,50000,4.6,,,,,,,,
+41,Museum Negeri Provinsi Sulawesi Utara,Manado,Sulawesi Utara,Manado,Budaya & Sejarah,5000,4.3,,,,,,,,
+42,Pantai Malalayang,Manado,Sulawesi Utara,Manado,Pantai & Bahari,5000,4.4,,,,,,,,
+43,Pulau Siladen,Manado,Sulawesi Utara,Manado,Pantai & Bahari,50000,4.7,,,,,,,,
+44,Gunung Tumpa,Manado,Sulawesi Utara,Manado,Alam & Pegunungan,5000,4.6,,,,,,,,
+45,Monumen Nasional,Jakarta,DKI Jakarta,Jakarta Pusat,Budaya & Sejarah,15000,4.6,,,,,,,,
+46,Museum Nasional,Jakarta,DKI Jakarta,Jakarta Pusat,Budaya & Sejarah,10000,4.7,,,,,,,,
+47,Museum Bank Indonesia,Jakarta,DKI Jakarta,Jakarta Barat,Budaya & Sejarah,0,4.7,,,,,,,,
+48,Taman Mini Indonesia Indah,Jakarta,DKI Jakarta,Jakarta Timur,Budaya & Sejarah,25000,4.6,,,,,,,,
+49,Kebun Binatang Ragunan,Jakarta,DKI Jakarta,Jakarta Selatan,Hiburan & Rekreasi,4000,4.5,,,,,,,,
+50,Pantai Pede,Labuan Bajo,Nusa Tenggara Timur,Labuan Bajo,Pantai & Bahari,0,3.8,,,,,,,,
+57,Masjid Gedhe Kauman,Yogyakarta,DI Yogyakarta,Kota Yogyakarta,Religi,0,4.8,,,,,,,,
+58,Masjid Nasional Al-Akbar,Surabaya,Jawa Timur,Kota Surabaya,Religi,0,4.9,,,,,,,,
+59,Masjid Raya Baiturrahman,Banda Aceh,Aceh,Kota Banda Aceh,Religi,0,4.9,,,,,,,,
+60,Masjid Agung Jawa Tengah,Semarang,Jawa Tengah,Kota Semarang,Religi,0,4.7,,,,,,,,
+61,Masjid Istiqlal,Jakarta,DKI Jakarta,Kota Jakarta Pusat,Religi,0,4.8,,,,,,,,
+62,Klenteng Ban Hin Kiong,Manado,Sulawesi Utara,Kota Manado,Religi,0,4.6,,,,,,,,
+63,Sei Sapi Lejong Halal Labuan Bajo,Labuan Bajo,Nusa Tenggara Timur,Kabupaten Manggarai Barat,Kuliner,0,4.9,25000.0,40000.0,"Jl. Yohanis Sahadun No.8, Labuan Bajo, Kec. Komodo, Kab. Manggarai Barat, Nusa Tenggara Timur",Se'i sapi,401.0,,Rating dari data Anda. Harga menu utama dari assajidin.com 2024 (sarapan 25-30rb; se'i sapi dkk 25-40rb).,Kandidat kuliner; sumber dan harga perlu pengecekan akhir
+64,SaySe'i Restaurant,Labuan Bajo,Nusa Tenggara Timur,Kabupaten Manggarai Barat,Kuliner,0,4.3,20000.0,35000.0,"Cowang Dereng, Desa Batu Cermin, Kec. Komodo, Kab. Manggarai Barat, Nusa Tenggara Timur",Se'i babi,329.0,"Pengunjung menyukai rasa se'i babi asap khas Flores yang otentik dan lezat, termasuk menu Mie Se'i Babi Komplit. Tempat cukup luas dengan nuansa rumah tradisional Jawa dan cocok untuk keluarga atau rombongan.",Rating dan ringkasan ulasan diberikan oleh pengguna. Harga Rp20.000–Rp35.000 pada file bersumber dari liputan VoxNTT 2019 dan perlu pengecekan ulang karena sudah lama. Menu mengandung babi.,Kandidat kuliner; sumber dan harga perlu pengecekan akhir
+65,La Moringa Labuan Bajo,Labuan Bajo,Nusa Tenggara Timur,Kabupaten Manggarai Barat,Kuliner,0,4.8,48000.0,89000.0,"Jl. Trans Flores, Labuan Bajo, Kabupaten Manggarai Barat, Nusa Tenggara Timur",Se'i babi & sate babi,2400.0,"Disukai karena olahan daun kelor (moringa) yang unik dan disajikan modern, seperti Moringa Latte dan Nasi Kelor. Pelayanan staf dinilai ramah dan informatif; dekorasi tempat nyaman dan modern.","Rating dan ringkasan ulasan Google diberikan oleh pengguna (jumlah ulasan sekitar 2,4 ribu). Harga menu pada file: Rp48.000–Rp89.000; perlu dicocokkan dengan menu terkini.",Kandidat kuliner; sumber dan harga perlu pengecekan akhir
+66,Kuliner Pecel & Gudeg Ibu Lely Beringharjo,Yogyakarta,DI Yogyakarta,Kota Yogyakarta,Kuliner,0,4.9,11500.0,25000.0,"Teras Malioboro 1, Jl. Malioboro No.1, Ngupasan, Kec. Gondomanan, Kota Yogyakarta, DI Yogyakarta 55122","Gudeg, pecel",499.0,,Rating dari data Anda. Harga dari 3second.co.id (per porsi).,Kandidat kuliner; sumber dan harga perlu pengecekan akhir
+67,SGPC Bu Wiryo 1959,Yogyakarta,DI Yogyakarta,Kabupaten Sleman,Kuliner,0,4.3,4000.0,27000.0,"Jl. Agro No.10, Kocoran, Caturtunggal, Kec. Depok, Kab. Sleman, DI Yogyakarta",Sego pecel,5296.0,,Rating dari daftar Wanderlog (sumber Google). Harga dari detik Jogja 2023; Mojok memperkirakan Rp30-50rb per makan lengkap dengan minum.,Kandidat kuliner; sumber dan harga perlu pengecekan akhir
+68,Gudeg Sagan,Yogyakarta,DI Yogyakarta,Kabupaten Sleman,Kuliner,0,4.6,12500.0,31500.0,"Jl. Prof. Dr. Ir. Herman Johannes No.53, Samirono, Caturtunggal, Kec. Depok, Kab. Sleman, DI Yogyakarta 55223",Gudeg,10540.0,,"Dilengkapi dari RestaurantGuru: Google 4,6/5 dan 10.540 ulasan; IDN Times mencantumkan menu nasi gudeg dari Rp12.500 hingga paha Rp31.500. Harga menu, bukan minuman. Sumber: turn885719search7; turn885719search9.",Kandidat kuliner; sumber dan harga perlu pengecekan akhir
+69,Rawon Nguling,Malang Raya,Jawa Timur,Kota Malang,Kuliner,0,4.5,30000.0,60000.0,"Jl. Zainul Arifin No.62, Kiduldalem, Kec. Klojen, Kota Malang, Jawa Timur 65119",Rawon,8211.0,,Rating Google via Wanderlog (angka di data Anda 4.2/294 kemungkinan cabang lain). Harga dari Popmama.,Kandidat kuliner; sumber dan harga perlu pengecekan akhir
+70,Rawon Rampal,Malang Raya,Jawa Timur,Kota Malang,Kuliner,0,4.5,40000.0,60000.0,"Jl. Panglima Sudirman No.71A, Kec. Klojen, Kota Malang, Jawa Timur",Rawon,6870.0,,"Diperbarui dari RestaurantGuru (Google 4,5/5; 6.870 ulasan) dan halaman menu Rawon Rampal (Rawon + nasi Rp40.000–Rp60.000). Sumber: turn885719search3; turn885719search5.",Kandidat kuliner; sumber dan harga perlu pengecekan akhir
+71,Rawon Soto Isor Uwit,Malang Raya,Jawa Timur,Kota Malang,Kuliner,0,4.7,17000.0,50000.0,"Jl. Rajekwesi No.9, Gading Kasri, Kec. Klojen, Kota Malang, Jawa Timur","Rawon, soto daging",212.0,,"Google 4,7/5 dengan 212 ulasan. Menu 2026 mencantumkan pilihan dari Rp17.000 (jeroan) hingga Rp50.000 (rawon jumbo). Sumber: https://restaurantguru.com/Soto-Rawon-Isor-Uwit-Malang ; https://menukuliner.net/menu/702469/rawon-isor-uwit-klojen",Kandidat kuliner; sumber dan harga perlu pengecekan akhir
+72,Linda Kapau Rice,Bukittinggi,Sumatera Barat,Kota Bukittinggi,Kuliner,0,4.5,25000.0,50000.0,"Jl. H. Agus Salim No.25, Kayu Kubu, Kec. Guguk Panjang, Kota Bukittinggi, Sumatera Barat 26116",Nasi kapau,1273.0,,"Google 4,5/5 dari 1.273 ulasan. Rentang Rp25.000–Rp50.000 adalah kisaran pengeluaran per orang yang ditampilkan RestaurantGuru, bukan daftar harga menu per item. Sumber: https://restaurantguru.com/Nasi-Kapau-Linda-Bukittinggi-2",Kandidat kuliner; sumber dan harga perlu pengecekan akhir
+73,Nasi Kapau Ni Lis,Bukittinggi,Sumatera Barat,Kota Bukittinggi,Kuliner,0,4.2,25000.0,40000.0,"Jl. Pemuda, Los Lambuang Wisata, Benteng Pasar Atas, Kec. Guguk Panjang, Kota Bukittinggi, Sumatera Barat 26136",Nasi kapau,1604.0,,Rating Google via Wanderlog. Harga dari Tripcanvas (data lama); paket nasi 28rb + tambahan lauk 20rb per item.,Kandidat kuliner; sumber dan harga perlu pengecekan akhir
+74,Nasi Kapau Uni - I (Nasi Kapau Uni Fit / Los Lambuang Pasar Lereng),Bukittinggi,Sumatera Barat,Kota Bukittinggi,Kuliner,0,4.3,33000.0,38000.0,"Los Lambuang, Pasa Ateh, Kec. Guguk Panjang, Kota Bukittinggi, Sumatera Barat",Nasi kapau,210.0,Berada di area Los Lambuang Pasar Lereng Bukittinggi dan menyajikan masakan khas Minang dengan bumbu kaya rempah dalam suasana makan pasar tradisional.,Rating dan ringkasan ulasan diberikan oleh pengguna. Harga pada file bersumber dari pemberitaan JawaPos Desember 2025: nasi kapau Rp33.000 dan tambua Rp38.000.,Kandidat kuliner; sumber dan harga perlu pengecekan akhir
+75,Warung Cak No (Rujak Cingur TVRI),Surabaya,Jawa Timur,Kota Surabaya,Kuliner,0,4.6,30000.0,32000.0,"Jl. Raya Dukuh Kupang No.214, Dukuh Pakis, Kec. Dukuh Pakis, Kota Surabaya, Jawa Timur 60225",Rujak cingur,1515.0,,"Google 4,6/5 dengan sekitar 1.515 ulasan pada listing lokal; harga rujak cingur Rp30.000–Rp32.000 per porsi dari JawaPos 2026. Sumber: https://caribisnis.id/restoran/surabaya/gubeng/warung-cak-no-rujak-cingur-tvr-gube-imp1 ; https://www.jawapos.com/kuliner/2604030164/9-spot-rujak-cingur-surabaya-dengan-cita-rasa-otentik-cocok-untuk-wisata-kuliner?page=all",Kandidat kuliner; sumber dan harga perlu pengecekan akhir
+76,Rujak Cingur Joko Dolog,Surabaya,Jawa Timur,Kota Surabaya,Kuliner,0,4.6,20000.0,32000.0,"Jl. Taman Apsari (dekat Patung Joko Dolog), Embong Kaliasin, Kec. Genteng, Kota Surabaya, Jawa Timur 60271",Rujak cingur,280.0,,Rating Google via Wanderlog. Harga 20-25rb (Wanderlog) dan 32rb (detik 2023). Buka 10.00-16.00; tutup Minggu.,Kandidat kuliner; sumber dan harga perlu pengecekan akhir
+77,Rujak Cingur Ahmad Jais,Surabaya,Jawa Timur,Kota Surabaya,Kuliner,0,3.6,75000.0,110000.0,"Jl. Achmad Jais No.40, Peneleh, Kec. Genteng, Kota Surabaya, Jawa Timur",Rujak cingur,464.0,,"Diperbarui dari listing yang menampilkan Google 3,6/5 dengan 464 ulasan dan kisaran Rp75.000–Rp110.000 per orang. Rating rendah; pertimbangkan apakah tetap layak menjadi kandidat utama. Sumber: turn885719search1; turn885719search12.",Kandidat kuliner; sumber dan harga perlu pengecekan akhir
+78,Lem Bakrie,Banda Aceh,Aceh,Kota Banda Aceh,Kuliner,0,4.5,25000.0,125000.0,"Jl. Prof. Ali Hasyimi, Lamteh, Kec. Ulee Kareng, Kota Banda Aceh, Aceh 23127 (plus code H82W+94W)",Ayam tangkap,1956.0,,"Kisaran harga per orang Rp25.000–Rp125.000 dari RestaurantGuru; ini rentang pengeluaran per orang, bukan rentang harga satu menu ayam tangkap. Perlu konfirmasi menu spesifik jika kolom dimaksudkan sebagai harga menu. Sumber: turn977427search10.",Kandidat kuliner; sumber dan harga perlu pengecekan akhir
+79,Rumah Makan Khas Aceh Rayeuk (Ajuen / Peukan Bada),Banda Aceh,Aceh,Kota Banda Aceh,Kuliner,0,4.3,25000.0,50000.0,"Jl. Ring Road No.96, Blang Cut, Kec. Lueng Bata, Kota Banda Aceh, Aceh 23127",Ayam tangkap,66.0,Menyajikan aneka masakan khas Aceh dengan bumbu rempah kuat dan suasana makan siang bernuansa rumahan yang kasual.,"Rating dan ringkasan ulasan diberikan oleh pengguna. Data mengacu pada cabang Ajuen / Peukan Bada, bukan cabang Bg Sala di Indrapuri yang memiliki listing berbeda.",Kandidat kuliner; sumber dan harga perlu pengecekan akhir
+80,RM Ayam Pramugari (Aditya Jaya),Banda Aceh,Aceh,Kabupaten Aceh Besar,Kuliner,0,4.6,6000.0,250000.0,"Jl. Bandara Sultan Iskandar Muda, Paya Ue, Kec. Blang Bintang, Kab. Aceh Besar, Aceh",Ayam tangkap,1173.0,,"Google 4,6/5 dari 1.173 ulasan. Menu yang dipublikasikan: nasi Rp6.000; ayam pramugari Rp15.000; gulai kepala kambing Rp100.000–Rp250.000. Rentang mencakup menu pendamping dan menu spesial. Sumber: https://restaurantguru.com/Rumah-Makan-Aditya-Banda-Aceh ; https://travels.id/rm-aditya-jaya-ayam-pramugari/",Kandidat kuliner; sumber dan harga perlu pengecekan akhir
+81,Tahu Gimbal Lumayan Pak Man,Semarang,Jawa Tengah,Kota Semarang,Kuliner,0,4.4,15000.0,30000.0,"Jl. Plampitan No.54, Kec. Semarang Tengah, Kota Semarang, Jawa Tengah",Tahu gimbal,1488.0,,Rating dari data Anda. Harga dari JawaPos 2026. Buka sekitar 10.00-16.00.,Kandidat kuliner; sumber dan harga perlu pengecekan akhir
+82,Tahu Gimbal Haji Edy,Semarang,Jawa Tengah,Kota Semarang,Kuliner,0,4.4,25000.0,35000.0,"Jl. Menteri Supeno No.1, Mugassari, Semarang Selatan, Kota Semarang, Jawa Tengah",Tahu gimbal,1990.0,,"Dilengkapi dari listing lokal: Google 4,4/5, 1.990 ulasan, kisaran Rp25.000–Rp35.000 per orang. Alamat disesuaikan ke Jl. Menteri Supeno No.1; pastikan titik yang dimaksud adalah Haji Edy asli. Sumber: turn885719search0; turn885719search2.",Kandidat kuliner; sumber dan harga perlu pengecekan akhir
+83,Tahu Gimbal Pak Polo (Blora),Semarang,Jawa Tengah,Kota Semarang,Kuliner,0,4.5,20000.0,25000.0,"Jl. Singa Tengah III No.90, Semarang (dekat pintu tol Gayamsari), Jawa Tengah",Tahu gimbal,213.0,,"Google 4,5/5 dengan 213 ulasan pada listing Wanderlog; harga sekitar Rp20.000 per porsi dari ulasan dan sumber lokal lain menyebut mulai Rp25.000. Dipakai sebagai rentang indikatif Rp20.000–Rp25.000; cek menu langsung untuk harga terkini. Sumber: https://wanderlog.com/place/details/1522030/lontong-tahu-gimbal-pak-polo ; https://sidowayah-klaten.desa.id/wisata/tahu-gimbal-semarang-enak/",Kandidat kuliner; sumber dan harga perlu pengecekan akhir
+84,"Asinan ""Asli Bogor""",Bogor,Jawa Barat,Kota Bogor,Kuliner,0,4.6,28000.0,28000.0,"Jl. Ir. H. Juanda No.90, Gudang, Kec. Bogor Tengah, Kota Bogor, Jawa Barat 16123 (seberang Museum Zoologi)",Asinan Bogor,2542.0,,Rating dari data Anda. Harga Rp28rb per porsi (IDN Times); rentang tidak tersedia. Buka 08.00-19.00.,Kandidat kuliner; sumber dan harga perlu pengecekan akhir
+85,Asinan Sedap Gedung Dalam,Bogor,Jawa Barat,Kota Bogor,Kuliner,0,4.5,25000.0,50000.0,"Jl. Siliwangi No.27C, Sukasari, Kec. Bogor Timur, Kota Bogor, Jawa Barat 16142",Asinan Bogor,8170.0,,"Rating Google 4,5/5 dan sekitar 8.170 ulasan. Rentang Rp25.000–Rp50.000 adalah kategori harga per orang dari ulasan Google di RestaurantGuru, bukan daftar harga menu resmi. Sumber: turn885719search6.",Kandidat kuliner; sumber dan harga perlu pengecekan akhir
+86,Asinan Nyonya Yenny,Bogor,Jawa Barat,Kota Bogor,Kuliner,0,4.4,50000.0,125000.0,"Jl. Raya Bina Marga No.1, Kota Bogor, Jawa Barat 16143",Asinan Bogor,506.0,,"Google 4,4/5 dengan 506 ulasan. Harga Rp50.000–Rp125.000 adalah kisaran pengeluaran per orang RestaurantGuru, bukan harga satu porsi asinan secara khusus. Sumber: https://restaurantguru.com/Asinan-Nyonya-Yenny-Bogor-3",Kandidat kuliner; sumber dan harga perlu pengecekan akhir
+87,Tinutuan Om Pedi,Manado,Sulawesi Utara,Kota Manado,Kuliner,0,4.5,20000.0,35000.0,"Jl. TNI No.8, Tikala Ares, Kec. Tikala, Kota Manado, Sulawesi Utara",Tinutuan,12.0,,Ulasan baru 12. Harga = kisaran umum bubur Manado (Indonesia.travel) bukan harga resmi tempat ini.,Kandidat kuliner; sumber dan harga perlu pengecekan akhir
+88,RM Wakeke Tinutuan,Manado,Sulawesi Utara,Kota Manado,Kuliner,0,4.4,25000.0,50000.0,"Jl. Wakeke No.1, Wenang Utara, Kecamatan Wenang, Kota Manado, Sulawesi Utara",Tinutuan,376.0,,"Google 4,4/5 dengan 376 ulasan. Kisaran Rp25.000–Rp50.000 per orang menurut RestaurantGuru; sumber kuliner lokal menyebut Rp20.000–Rp40.000. Dipilih rentang yang lebih luas dari RestaurantGuru. Sumber: https://restaurantguru.com/RM-Wakeke-Tinutuan-Manado ; https://kulinerterdekat.my.id/manado/tempat/tinutuan-wakeke-denu-jalan-wakeke/",Kandidat kuliner; sumber dan harga perlu pengecekan akhir
+89,Tinutuan Om Pala,Manado,Sulawesi Utara,Kota Manado,Kuliner,0,4.4,25000.0,50000.0,"Jl. P. Samosir, Ranotana, Manado, Sulawesi Utara",Tinutuan,381.0,,"RestaurantGuru menampilkan Google 4,4/5 dengan 381 ulasan dan rentang harga per orang Rp25.000–Rp50.000. Harga adalah rentang per orang, bukan menu resmi. Sumber: turn977427search8.",Kandidat kuliner; sumber dan harga perlu pengecekan akhir
+90,Soto Betawi Bang Ririn,Jakarta,DKI Jakarta,Kota Jakarta Timur,Kuliner,0,4.6,30000.0,50000.0,"Jl. Kramat Asem No.56, RT.11/RW.5, Utan Kayu Selatan, Kec. Matraman, Jakarta Timur 13120",Soto Betawi,1105.0,,Rating dari data Anda. Sebagian sumber menulis No.9; cek di Maps. Harga 30rb/porsi (detik) dan sekitar 50rb/orang (PergiKuliner).,Kandidat kuliner; sumber dan harga perlu pengecekan akhir
+91,Soto Betawi H. Ma'ruf (Gondangdia),Jakarta,DKI Jakarta,Kota Jakarta Pusat,Kuliner,0,4.2,50000.0,75000.0,"Jl. RP. Soeroso No.36A, Gondangdia, Kec. Menteng, Jakarta Pusat",Soto Betawi,1135.0,,"Google 4,2/5 dengan 1.135 ulasan; rentang pengeluaran Rp50.000–Rp75.000 per orang dari RestaurantGuru. Sumber: https://restaurantguru.com/Soto-Betawi-H-Maruf-Cabang-Gondangdia-Jakarta ; https://kulinerterdekat.my.id/jakarta/tempat/soto-betawi-h-maruf/",Kandidat kuliner; sumber dan harga perlu pengecekan akhir
+92,Soto Betawi Sambung Nikmat,Jakarta,DKI Jakarta,Kota Jakarta Selatan,Kuliner,0,4.2,75000.0,80000.0,"Jl. Ciputat Raya No.2, RT.8/RW.6, Pondok Pinang, Kec. Kebayoran Lama, Jakarta Selatan",Soto Betawi,1200.0,,"Google sekitar 4,2/5 dengan sekitar 1.200 ulasan; harga mulai sekitar Rp75.000–Rp80.000 per porsi dari Indonesia.travel dan detik/JawaPos. Maksimum Rp80.000 merupakan kisaran menu yang dipublikasikan, bukan batas resmi semua menu. Sumber: https://www.indonesia.travel/id/id/travel-ideas/gastronomy/soto-betawii ; https://food.detik.com/tempat-makan/d-8300304/kuah-gurihnya-bikin-nagih-ini-7-soto-betawi-paling-legendaris-di-jakarta",Kandidat kuliner; sumber dan harga perlu pengecekan akhir
