@@ -21,7 +21,7 @@ class DestinationSeeder extends Seeder
         $handle = fopen($filePath, 'r');
 
         if ($handle === false) {
-            throw new RuntimeException('File CSV gagal dibuka.');
+            throw new RuntimeException('CSV gagal dibuka.');
         }
 
         try {
@@ -32,12 +32,9 @@ class DestinationSeeder extends Seeder
                 throw new RuntimeException('Header CSV tidak ditemukan.');
             }
 
-            // Menghapus BOM dan spasi pada header.
             $headers[0] = preg_replace('/^\xEF\xBB\xBF/', '', $headers[0]);
-
             $headers = array_map('trim', $headers);
 
-            // 2. Memastikan seluruh kolom tersedia.
             $requiredHeaders = [
                 'destination_id',
                 'destination_name',
@@ -52,9 +49,8 @@ class DestinationSeeder extends Seeder
                 'address',
                 'food_specialty',
                 'google_review_count',
-                'review_summary',
-                'data_notes',
-                'data_source_status',
+                'latitude',
+                'longitude',
             ];
 
             foreach ($requiredHeaders as $header) {
@@ -65,7 +61,7 @@ class DestinationSeeder extends Seeder
                 }
             }
 
-            $categories = [
+            $validCategories = [
                 'Alam & Pegunungan',
                 'Pantai & Bahari',
                 'Budaya & Sejarah',
@@ -74,8 +70,9 @@ class DestinationSeeder extends Seeder
                 'Religi',
             ];
 
-            // 3. Membaca dan memvalidasi seluruh CSV dahulu.
+            // 2. Membaca dan memvalidasi seluruh data CSV.
             $destinations = [];
+            $seenNames = [];
             $seenIds = [];
             $lineNumber = 1;
 
@@ -94,177 +91,203 @@ class DestinationSeeder extends Seeder
 
                 $data = array_combine($headers, $row);
 
-                $id = (int) $data['destination_id'];
+                $csvId = trim($data['destination_id']);
                 $name = trim($data['destination_name']);
                 $region = trim($data['region_name']);
-                $province = trim($data['province']);
                 $category = trim($data['category']);
 
                 if (
-                    $id <= 0 ||
+                    !ctype_digit($csvId) ||
+                    (int) $csvId <= 0 ||
                     $name === '' ||
-                    $region === '' ||
-                    $province === ''
+                    $region === ''
                 ) {
                     throw new RuntimeException(
-                        "Data wajib tidak lengkap pada baris {$lineNumber}."
+                        "Data wajib tidak valid pada baris {$lineNumber}."
                     );
                 }
 
-                if (isset($seenIds[$id])) {
+                $nameKey = mb_strtolower($name);
+
+                if (isset($seenNames[$nameKey])) {
                     throw new RuntimeException(
-                        "ID destinasi duplikat: {$id}"
+                        "Nama destinasi duplikat: {$name}"
                     );
                 }
 
-                $seenIds[$id] = true;
+                if (isset($seenIds[$csvId])) {
+                    throw new RuntimeException(
+                        "ID CSV duplikat: {$csvId}"
+                    );
+                }
 
-                if (!in_array($category, $categories, true)) {
+                $seenNames[$nameKey] = true;
+                $seenIds[$csvId] = true;
+
+                if (!in_array($category, $validCategories, true)) {
                     throw new RuntimeException(
                         "Kategori tidak valid: {$category}"
                     );
                 }
 
-                $ticketPrice = trim($data['ticket_price_rp']) !== ''
-                    ? (int) $data['ticket_price_rp']
-                    : 0;
+                if (
+                    !is_numeric($data['ticket_price_rp']) ||
+                    (int) $data['ticket_price_rp'] < 0
+                ) {
+                    throw new RuntimeException(
+                        "Harga tiket tidak valid: {$name}"
+                    );
+                }
 
-                $rating = trim($data['rating']) !== ''
-                    ? (float) $data['rating']
-                    : null;
-
-                $foodPriceMin = trim($data['main_food_price_min_rp']) !== ''
-                    ? (int) $data['main_food_price_min_rp']
-                    : null;
-
-                $foodPriceMax = trim($data['main_food_price_max_rp']) !== ''
-                    ? (int) $data['main_food_price_max_rp']
-                    : null;
+                if (
+                    trim($data['rating']) !== '' &&
+                    !is_numeric($data['rating'])
+                ) {
+                    throw new RuntimeException(
+                        "Rating tidak valid: {$name}"
+                    );
+                }
 
                 if ($category === 'Kuliner') {
                     if (
-                        $foodPriceMin === null ||
-                        $foodPriceMax === null ||
-                        $foodPriceMin > $foodPriceMax
+                        !is_numeric($data['main_food_price_min_rp']) ||
+                        !is_numeric($data['main_food_price_max_rp']) ||
+                        (int) $data['main_food_price_min_rp'] < 0 ||
+                        (int) $data['main_food_price_min_rp'] >
+                            (int) $data['main_food_price_max_rp']
                     ) {
                         throw new RuntimeException(
-                            "Rentang harga makanan tidak valid: {$name}"
+                            "Harga makanan tidak valid: {$name}"
+                        );
+                    }
+
+                    if ((int) $data['ticket_price_rp'] !== 0) {
+                        throw new RuntimeException(
+                            "Destinasi Kuliner harus memiliki tiket Rp0: {$name}"
                         );
                     }
                 }
 
-                $data['_id'] = $id;
+                foreach (['latitude', 'longitude'] as $coordinate) {
+                    if (
+                        trim($data[$coordinate]) !== '' &&
+                        !is_numeric($data[$coordinate])
+                    ) {
+                        throw new RuntimeException(
+                            "Koordinat {$coordinate} tidak valid: {$name}"
+                        );
+                    }
+                }
+
+                if (
+                    trim($data['google_review_count']) !== '' &&
+                    (
+                        !ctype_digit(trim($data['google_review_count']))
+                    )
+                ) {
+                    throw new RuntimeException(
+                        "Google review count tidak valid: {$name}"
+                    );
+                }
+
                 $data['_name'] = $name;
+                $data['_name_key'] = $nameKey;
                 $data['_region'] = $region;
-                $data['_province'] = $province;
                 $data['_category'] = $category;
-                $data['_ticket_price'] = $ticketPrice;
-                $data['_rating'] = $rating;
-                $data['_food_min'] = $foodPriceMin;
-                $data['_food_max'] = $foodPriceMax;
 
                 $destinations[] = $data;
             }
 
-            if (count($destinations) !== 86) {
+            if (count($destinations) !== 128) {
                 throw new RuntimeException(
-                    'Jumlah destinasi CSV harus tepat 86. Ditemukan: '
+                    'CSV harus berisi 128 destinasi. Ditemukan: '
                     . count($destinations)
                 );
             }
 
-            // 4. Menyimpan data dalam satu transaksi.
-            DB::transaction(function () use ($destinations, $categories) {
+            // 3. Sinkronisasi database dalam satu transaksi.
+            DB::transaction(function () use (
+                $destinations,
+                $validCategories
+            ) {
+                // Mengambil destinasi lama berdasarkan nama.
+                $existingRows = DB::table('destinations')
+                    ->select('id', 'destination_name')
+                    ->get();
 
-                // Menghapus enam destinasi kuliner lama.
-                DB::table('destinations')
-                    ->whereIn('id', [51, 52, 53, 54, 55, 56])
-                    ->delete();
+                $existingByName = [];
+
+                foreach ($existingRows as $existing) {
+                    $key = mb_strtolower(
+                        trim($existing->destination_name)
+                    );
+
+                    if (isset($existingByName[$key])) {
+                        throw new RuntimeException(
+                            "Nama destinasi lama duplikat: {$existing->destination_name}"
+                        );
+                    }
+
+                    $existingByName[$key] = $existing->id;
+                }
+
+                // Memastikan jumlah perubahan sesuai hasil audit.
+                $matchedCount = 0;
+                $newCount = 0;
+
+                foreach ($destinations as $data) {
+                    if (isset($existingByName[$data['_name_key']])) {
+                        $matchedCount++;
+                    } else {
+                        $newCount++;
+                    }
+                }
+
+                $obsoleteCount = count($existingRows) - $matchedCount;
+
+                if (
+                    $matchedCount !== 125 ||
+                    $newCount !== 3 ||
+                    $obsoleteCount !== 9
+                ) {
+                    throw new RuntimeException(
+                        "Audit gagal. Ditemukan: {$matchedCount} lama, "
+                        . "{$newCount} baru, {$obsoleteCount} dihapus. "
+                        . "Database tidak diubah."
+                    );
+                }
 
                 // Membuat master kategori.
-                foreach ($categories as $categoryName) {
+                foreach ($validCategories as $categoryName) {
                     DB::table('categories')->updateOrInsert(
                         ['category_name' => $categoryName],
                         ['updated_at' => now()]
                     );
                 }
 
-                $processed = 0;
+                $categoryIds = DB::table('categories')
+                    ->whereIn('category_name', $validCategories)
+                    ->pluck('id', 'category_name');
 
+                $keptIds = [];
+                $updatedCount = 0;
+                $insertedCount = 0;
+
+                // 4. Memproses seluruh destinasi.
                 foreach ($destinations as $data) {
-
-                    // 5. Mengambil atau membuat wilayah.
                     $city = DB::table('cities')
                         ->where('city_name', $data['_region'])
-                        ->where('province', $data['_province'])
                         ->first();
 
                     if (!$city) {
-                        $cityId = DB::table('cities')->insertGetId([
-                            'city_name' => $data['_region'],
-                            'province' => $data['_province'],
-                            'created_at' => now(),
-                            'updated_at' => now(),
-                        ]);
-                    } else {
-                        $cityId = $city->id;
+                        throw new RuntimeException(
+                            "Wilayah tidak ditemukan: {$data['_region']}"
+                        );
                     }
 
-                    // 6. Menentukan data destinasi.
-                    $destinationData = [
-                        'city_id' => $cityId,
-                        'destination_name' => $data['_name'],
-                        'administrative_city_regency' =>
-                            trim($data['administrative_city_regency']),
-                        'ticket_price_rp' => $data['_ticket_price'],
-                        'rating' => $data['_rating'],
-                        'main_food_price_min_rp' => $data['_food_min'],
-                        'main_food_price_max_rp' => $data['_food_max'],
-                        'updated_at' => now(),
-                    ];
-
-                    // Kolom tambahan hanya diperbarui jika CSV berisi nilai.
-                    $optionalColumns = [
-                        'address',
-                        'food_specialty',
-                        'google_review_count',
-                        'review_summary',
-                        'data_notes',
-                        'data_source_status',
-                    ];
-
-                    foreach ($optionalColumns as $column) {
-                        $value = trim((string) ($data[$column] ?? ''));
-
-                        if ($value !== '') {
-                            $destinationData[$column] = $column ===
-                                'google_review_count'
-                                ? (int) $value
-                                : $value;
-                        }
-                    }
-
-                    // 7. Update atau insert berdasarkan ID.
-                    $existing = DB::table('destinations')
-                        ->where('id', $data['_id'])
-                        ->first();
-
-                    if ($existing) {
-                        DB::table('destinations')
-                            ->where('id', $data['_id'])
-                            ->update($destinationData);
-                    } else {
-                        $destinationData['id'] = $data['_id'];
-                        $destinationData['created_at'] = now();
-
-                        DB::table('destinations')
-                            ->insert($destinationData);
-                    }
-
-                    // 8. Memperbarui relasi kategori.
-                    $categoryId = DB::table('categories')
-                        ->where('category_name', $data['_category'])
-                        ->value('id');
+                    $categoryId = $categoryIds->get(
+                        $data['_category']
+                    );
 
                     if (!$categoryId) {
                         throw new RuntimeException(
@@ -272,27 +295,121 @@ class DestinationSeeder extends Seeder
                         );
                     }
 
+                    // Semua kolom yang tersedia di CSV diperbarui.
+                    $destinationData = [
+                        'city_id' => $city->id,
+                        'destination_name' => $data['_name'],
+                        'administrative_city_regency' =>
+                            trim($data['administrative_city_regency']),
+                        'ticket_price_rp' =>
+                            (int) $data['ticket_price_rp'],
+                        'rating' => trim($data['rating']) !== ''
+                            ? (float) $data['rating']
+                            : null,
+                        'main_food_price_min_rp' =>
+                            trim($data['main_food_price_min_rp']) !== ''
+                                ? (int) $data['main_food_price_min_rp']
+                                : null,
+                        'main_food_price_max_rp' =>
+                            trim($data['main_food_price_max_rp']) !== ''
+                                ? (int) $data['main_food_price_max_rp']
+                                : null,
+                        'address' => trim($data['address']) !== ''
+                            ? trim($data['address'])
+                            : null,
+                        'food_specialty' =>
+                            trim($data['food_specialty']) !== ''
+                                ? trim($data['food_specialty'])
+                                : null,
+                        'google_review_count' =>
+                            trim($data['google_review_count']) !== ''
+                                ? (int) $data['google_review_count']
+                                : null,
+                        'latitude' => trim($data['latitude']) !== ''
+                            ? (float) $data['latitude']
+                            : null,
+                        'longitude' => trim($data['longitude']) !== ''
+                            ? (float) $data['longitude']
+                            : null,
+                        'updated_at' => now(),
+                    ];
+
+                    // Mencari ID database lama berdasarkan nama.
+                    $existingId = $existingByName[$data['_name_key']]
+                        ?? null;
+
+                    if ($existingId !== null) {
+                        DB::table('destinations')
+                            ->where('id', $existingId)
+                            ->update($destinationData);
+
+                        $destinationId = $existingId;
+                        $updatedCount++;
+                    } else {
+                        // ID baru dibuat otomatis oleh MySQL.
+                        $destinationData['created_at'] = now();
+
+                        $destinationId = DB::table('destinations')
+                            ->insertGetId($destinationData);
+
+                        $insertedCount++;
+                    }
+
+                    $keptIds[] = $destinationId;
+
+                    // Sinkronisasi relasi kategori.
                     DB::table('destination_categories')
-                        ->where('destination_id', $data['_id'])
+                        ->where('destination_id', $destinationId)
                         ->delete();
 
                     DB::table('destination_categories')->insert([
-                        'destination_id' => $data['_id'],
+                        'destination_id' => $destinationId,
                         'category_id' => $categoryId,
                         'created_at' => now(),
                         'updated_at' => now(),
                     ]);
+                }
 
-                    $processed++;
+                // 5. Menghapus destinasi yang tidak ada di CSV.
+                $obsoleteIds = DB::table('destinations')
+                    ->whereNotIn('id', $keptIds)
+                    ->pluck('id')
+                    ->all();
+
+                // Melindungi riwayat rekomendasi jika ada referensi.
+                if (
+                    count($obsoleteIds) > 0 &&
+                    DB::table('recommendation_items')
+                        ->whereIn('destination_id', $obsoleteIds)
+                        ->exists()
+                ) {
+                    throw new RuntimeException(
+                        'Penghapusan dibatalkan karena masih ada '
+                        . 'riwayat rekomendasi yang memakai destinasi lama.'
+                    );
+                }
+
+                if (count($obsoleteIds) > 0) {
+                    DB::table('destinations')
+                        ->whereIn('id', $obsoleteIds)
+                        ->delete();
                 }
 
                 $this->command->info(
-                    "Total destinasi berhasil diproses: {$processed}"
+                    "Destinasi lama diperbarui: {$updatedCount}"
+                );
+
+                $this->command->info(
+                    "Destinasi baru ditambahkan: {$insertedCount}"
+                );
+
+                $this->command->info(
+                    "Destinasi lama dihapus: " . count($obsoleteIds)
                 );
             });
 
             $this->command->info(
-                'DestinationSeeder berhasil dijalankan!'
+                'Sinkronisasi 128 destinasi berhasil!'
             );
 
         } finally {

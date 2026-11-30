@@ -15,7 +15,13 @@ class RecommendationController extends Controller
         $validated = $request->validate([
             'region_name' => ['required', 'string'],
 
-            'selected_categories' => ['required', 'array', 'min:1', 'max:3'],
+            'selected_categories' => [
+                'required',
+                'array',
+                'min:1',
+                'max:3',
+            ],
+
             'selected_categories.*' => [
                 'required',
                 'string',
@@ -29,21 +35,30 @@ class RecommendationController extends Controller
                 ]),
             ],
 
-            'max_budget' => ['required', 'integer', 'min:0'],
-
-            'duration_level' => [
+            'budget_level' => [
                 'required',
-                Rule::in(['Short', 'Medium', 'Long']),
+                Rule::in(['hemat', 'standar', 'fleksibel']),
             ],
 
-            'result_count' => ['sometimes', 'integer', 'min:1', 'max:5'],
+            'duration_days' => [
+                'required',
+                'integer',
+                Rule::in([1, 2, 3]),
+            ],
+
+            'result_count' => [
+                'sometimes',
+                'integer',
+                'min:1',
+                'max:5',
+            ],
         ]);
 
         $recommendations = $recommendationService->getRecommendations(
             $validated['region_name'],
             $validated['selected_categories'],
-            (int) $validated['max_budget'],
-            $validated['duration_level'],
+            $validated['budget_level'],
+            (int) $validated['duration_days'],
             (int) ($validated['result_count'] ?? 5)
         );
 

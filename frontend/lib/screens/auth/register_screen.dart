@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../models/user.dart';
+import '../../services/api_service.dart';
 import '../../theme/app_colors.dart';
+import '../home/home_screen.dart';
 import 'login_screen.dart';
 
 class RegisterScreen extends StatefulWidget {
@@ -20,6 +23,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   bool _obscurePassword = true;
   bool _obscureConfirmPassword = true;
+  bool _isLoading = false;
 
   @override
   void dispose() {
@@ -28,6 +32,54 @@ class _RegisterScreenState extends State<RegisterScreen> {
     _passwordController.dispose();
     _confirmPasswordController.dispose();
     super.dispose();
+  }
+
+  // REGISTER API
+  Future<void> _register() async {
+    if (!_formKey.currentState!.validate()) return;
+
+    setState(() {
+      _isLoading = true;
+    });
+
+    try {
+      final User user = await ApiService.register(
+        name: _nameController.text.trim(),
+        email: _emailController.text.trim(),
+        password: _passwordController.text,
+        passwordConfirmation: _confirmPasswordController.text,
+      );
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Registrasi berhasil! Selamat datang di TripFit.'),
+          backgroundColor: Colors.green,
+        ),
+      );
+
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (context) => HomeScreen(user: user)),
+        (route) => false,
+      );
+    } catch (e) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(e.toString().replaceFirst('Exception: ', '')),
+          backgroundColor: Colors.redAccent,
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
+    }
   }
 
   // INPUT DECORATION
@@ -41,32 +93,25 @@ class _RegisterScreenState extends State<RegisterScreen> {
       hintStyle: const TextStyle(color: AppColors.grey, fontSize: 13),
       prefixIcon: Icon(icon, color: AppColors.secondaryText, size: 21),
       suffixIcon: suffix,
-
       filled: true,
       fillColor: AppColors.white,
-
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(13),
         borderSide: const BorderSide(color: AppColors.border),
       ),
-
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(13),
         borderSide: const BorderSide(color: AppColors.border, width: 1.2),
       ),
-
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(13),
         borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
       ),
-
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(13),
         borderSide: const BorderSide(color: Colors.redAccent),
       ),
-
       focusedErrorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(13),
         borderSide: const BorderSide(color: Colors.redAccent, width: 1.5),
@@ -105,7 +150,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-
       appBar: AppBar(
         backgroundColor: AppColors.background,
         elevation: 0,
@@ -117,14 +161,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
           onPressed: () => Navigator.pop(context),
         ),
       ),
-
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
           child: Container(
             width: double.infinity,
             padding: const EdgeInsets.all(23),
-
             decoration: BoxDecoration(
               color: AppColors.white,
               borderRadius: BorderRadius.circular(22),
@@ -137,10 +179,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 ),
               ],
             ),
-
             child: Form(
               key: _formKey,
-
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -192,7 +232,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                   // NAME
                   fieldLabel('Nama Lengkap'),
-
                   const SizedBox(height: 9),
 
                   TextFormField(
@@ -213,7 +252,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                   // EMAIL
                   fieldLabel('Email'),
-
                   const SizedBox(height: 9),
 
                   TextFormField(
@@ -241,7 +279,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                   // PASSWORD
                   fieldLabel('Password'),
-
                   const SizedBox(height: 9),
 
                   TextFormField(
@@ -276,7 +313,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                   // CONFIRM PASSWORD
                   fieldLabel('Konfirmasi Password'),
-
                   const SizedBox(height: 9),
 
                   TextFormField(
@@ -314,32 +350,32 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     width: double.infinity,
                     height: 52,
                     child: ElevatedButton(
-                      onPressed: () {
-                        if (_formKey.currentState!.validate()) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text(
-                                'Form valid! Registrasi siap dihubungkan ke API.',
-                              ),
-                            ),
-                          );
-                        }
-                      },
+                      onPressed: _isLoading ? null : _register,
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.orange,
                         foregroundColor: AppColors.white,
+                        disabledBackgroundColor: AppColors.grey,
                         elevation: 0,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(13),
                         ),
                       ),
-                      child: const Text(
-                        'Daftar Sekarang',
-                        style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
+                      child: _isLoading
+                          ? const SizedBox(
+                              width: 22,
+                              height: 22,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2.5,
+                                color: Colors.white,
+                              ),
+                            )
+                          : const Text(
+                              'Daftar Sekarang',
+                              style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
                     ),
                   ),
 
@@ -357,7 +393,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             color: AppColors.secondaryText,
                           ),
                         ),
-
                         GestureDetector(
                           onTap: () {
                             Navigator.pushReplacement(

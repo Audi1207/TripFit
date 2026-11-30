@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../models/destination.dart';
 import '../../services/api_service.dart';
 import '../../theme/app_colors.dart';
+import '../destination/destination_detail_screen.dart';
+import '../map/map_screen.dart';
 
 class ExploreScreen extends StatefulWidget {
   const ExploreScreen({super.key});
@@ -234,103 +236,223 @@ class _ExploreScreenState extends State<ExploreScreen> {
     );
   }
 
+  // FORMAT HARGA RUPIAH
+  String _formatRupiah(int value) {
+    final formatted = value.toString().replaceAllMapped(
+      RegExp(r'\B(?=(\d{3})+(?!\d))'),
+      (match) => '.',
+    );
+
+    return 'Rp$formatted';
+  }
+
+  // MENENTUKAN HARGA BERDASARKAN KATEGORI
+  String _getPriceLabel(Destination destination) {
+    final isCulinary = destination.categories.contains('Kuliner');
+
+    if (isCulinary) {
+      final min = destination.mainFoodPriceMin;
+      final max = destination.mainFoodPriceMax;
+
+      if (min != null && max != null) {
+        if (min == max) return _formatRupiah(min);
+
+        return '${_formatRupiah(min)} – ${_formatRupiah(max)}';
+      }
+
+      if (min != null) return 'Mulai ${_formatRupiah(min)}';
+      if (max != null) return 'Hingga ${_formatRupiah(max)}';
+
+      return 'Harga belum tersedia';
+    }
+
+    if (destination.ticketPrice != null) {
+      return _formatRupiah(destination.ticketPrice!);
+    }
+
+    return 'Harga belum tersedia';
+  }
+
   Widget _buildDestinationCard(Destination destination) {
     final category = _getCategoryStyle(destination);
 
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(13),
-        child: Row(
-          children: [
-            Container(
-              width: 54,
-              height: 54,
-              decoration: BoxDecoration(
-                color: category['color'] as Color,
-                borderRadius: BorderRadius.circular(14),
+    final address = destination.address?.trim().isNotEmpty == true
+        ? destination.address!.trim()
+        : destination.administrativeCityRegency.isNotEmpty
+        ? destination.administrativeCityRegency
+        : destination.city?.cityName ?? 'Lokasi belum tersedia';
+
+    final reviewCount = destination.googleReviewCount;
+    final rating = destination.rating;
+
+    return InkWell(
+      borderRadius: BorderRadius.circular(16),
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) =>
+                DestinationDetailScreen(destination: destination),
+          ),
+        );
+      },
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 12),
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: AppColors.border),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(13),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              // IKON KATEGORI
+              Container(
+                width: 54,
+                height: 54,
+                decoration: BoxDecoration(
+                  color: category['color'] as Color,
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Icon(
+                  category['icon'] as IconData,
+                  color: category['iconColor'] as Color,
+                  size: 27,
+                ),
               ),
-              child: Icon(
-                category['icon'] as IconData,
-                color: category['iconColor'] as Color,
-                size: 28,
-              ),
-            ),
-            const SizedBox(width: 13),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    destination.destinationName,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.darkGreen,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Row(
-                    children: [
-                      const Icon(
-                        Icons.location_on_outlined,
-                        size: 14,
-                        color: AppColors.secondaryText,
+
+              const SizedBox(width: 12),
+
+              // INFORMASI DESTINASI
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // NAMA
+                    Text(
+                      destination.destinationName,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.darkGreen,
                       ),
-                      const SizedBox(width: 3),
-                      Expanded(
-                        child: Text(
-                          destination.city?.cityName ?? 'Indonesia',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+                    ),
+
+                    const SizedBox(height: 6),
+
+                    // KATEGORI
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 9,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: category['color'] as Color,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Text(
+                        category['name'] as String,
+                        style: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w600,
+                          color: category['iconColor'] as Color,
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 7),
+
+                    // ALAMAT
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Icon(
+                          Icons.location_on_outlined,
+                          size: 14,
+                          color: AppColors.orange,
+                        ),
+                        const SizedBox(width: 4),
+                        Expanded(
+                          child: Text(
+                            address,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 11,
+                              color: AppColors.secondaryText,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    const SizedBox(height: 7),
+
+                    // HARGA
+                    Row(
+                      children: [
+                        const Icon(
+                          Icons.payments_outlined,
+                          size: 14,
+                          color: AppColors.orange,
+                        ),
+                        const SizedBox(width: 4),
+                        Expanded(
+                          child: Text(
+                            _getPriceLabel(destination),
+                            style: const TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.darkGreen,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    const SizedBox(height: 5),
+
+                    // JUMLAH ULASAN
+                    Row(
+                      children: [
+                        const Icon(
+                          Icons.rate_review_outlined,
+                          size: 13,
+                          color: AppColors.secondaryText,
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          reviewCount != null && reviewCount > 0
+                              ? '$reviewCount ulasan'
+                              : 'Belum ada ulasan',
                           style: const TextStyle(
-                            fontSize: 11,
+                            fontSize: 10,
                             color: AppColors.secondaryText,
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 6),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 9,
-                      vertical: 4,
+                      ],
                     ),
-                    decoration: BoxDecoration(
-                      color: category['color'] as Color,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(
-                      category['name'] as String,
-                      style: TextStyle(
-                        fontSize: 10,
-                        fontWeight: FontWeight.w600,
-                        color: category['iconColor'] as Color,
-                      ),
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-            if (destination.rating != null) ...[
-              const SizedBox(width: 6),
+
+              const SizedBox(width: 8),
+
+              // RATING
               Column(
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   const Icon(
                     Icons.star_rounded,
                     color: Color(0xFFF5B942),
-                    size: 19,
+                    size: 20,
                   ),
                   Text(
-                    destination.rating!.toStringAsFixed(1),
+                    rating != null ? rating.toStringAsFixed(1) : '-',
                     style: const TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.bold,
@@ -340,7 +462,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 ],
               ),
             ],
-          ],
+          ),
         ),
       ),
     );
@@ -395,13 +517,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
         backgroundColor: AppColors.background,
         elevation: 0,
         scrolledUnderElevation: 0,
-        leading: IconButton(
-          icon: const Icon(
-            Icons.arrow_back_rounded,
-            color: AppColors.darkGreen,
-          ),
-          onPressed: () => Navigator.pop(context),
-        ),
+        automaticallyImplyLeading: false,
         title: const Text(
           'Explore',
           style: TextStyle(
@@ -420,7 +536,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Text('Gagal memuat destinasi'),
+                    Text(
+                      'Gagal memuat destinasi:\n$_errorMessage',
+                      textAlign: TextAlign.center,
+                    ),
                     const SizedBox(height: 10),
                     ElevatedButton(
                       onPressed: _loadDestinations,
@@ -475,6 +594,38 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       ),
                     ),
 
+                    const SizedBox(height: 25),
+
+                    const SizedBox(height: 14),
+
+                    // OPEN MAP BUTTON
+                    SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton.icon(
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const MapScreen(),
+                            ),
+                          );
+                        },
+                        icon: const Icon(Icons.map_outlined),
+                        label: const Text('Lihat Semua Destinasi di Peta'),
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: AppColors.darkGreen,
+                          backgroundColor: const Color(0xFFEAF3EC),
+                          side: const BorderSide(
+                            color: AppColors.sage,
+                            width: 1.2,
+                          ),
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(13),
+                          ),
+                        ),
+                      ),
+                    ),
                     const SizedBox(height: 25),
 
                     // CITY FILTER

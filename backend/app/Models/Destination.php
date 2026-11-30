@@ -16,15 +16,31 @@ class Destination extends Model
         'latitude',
         'longitude',
         'image_url',
+        'administrative_city_regency',
+        'ticket_price_rp',
+        'main_food_price_min_rp',
+        'main_food_price_max_rp',
+        'rating',
+        'food_specialty',
+        'google_review_count',
+        'review_summary',
+        'data_notes',
+        'data_source_status',
     ];
 
-    // Destinasi berada dalam satu kota
+    protected $casts = [
+        'ticket_price_rp' => 'integer',
+        'main_food_price_min_rp' => 'integer',
+        'main_food_price_max_rp' => 'integer',
+        'rating' => 'decimal:1',
+        'google_review_count' => 'integer',
+    ];
+
     public function city(): BelongsTo
     {
         return $this->belongsTo(City::class);
     }
 
-    // Destinasi dapat memiliki banyak kategori
     public function categories(): BelongsToMany
     {
         return $this->belongsToMany(
@@ -33,13 +49,7 @@ class Destination extends Model
         )->withTimestamps();
     }
 
-    // Destinasi memiliki banyak estimasi biaya
-    public function costEstimates(): HasMany
-    {
-        return $this->hasMany(DestinationCostEstimate::class);
-    }
 
-    // Destinasi dapat muncul dalam banyak hasil rekomendasi
     public function recommendationItems(): HasMany
     {
         return $this->hasMany(RecommendationItem::class);
