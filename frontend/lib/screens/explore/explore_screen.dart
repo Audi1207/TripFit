@@ -7,7 +7,9 @@ import '../destination/destination_detail_screen.dart';
 import '../map/map_screen.dart';
 
 class ExploreScreen extends StatefulWidget {
-  const ExploreScreen({super.key});
+  final String? initialCategory;
+
+  const ExploreScreen({super.key, this.initialCategory});
 
   @override
   State<ExploreScreen> createState() => _ExploreScreenState();
@@ -71,6 +73,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
   @override
   void initState() {
     super.initState();
+    _selectedCategory = widget.initialCategory;
     _loadDestinations();
   }
 

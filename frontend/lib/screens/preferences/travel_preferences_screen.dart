@@ -85,6 +85,7 @@ class _TravelPreferencesScreenState extends State<TravelPreferencesScreen> {
           builder: (context) => RecommendationResultScreen(
             recommendations: results,
             cityName: widget.selectedCity.cityName,
+            selectedCategories: selectedCategories.toList(),
           ),
         ),
       );

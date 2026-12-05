@@ -8,6 +8,7 @@ import '../preferences/travel_preferences_screen.dart';
 import '../explore/explore_screen.dart';
 import '../../models/user.dart';
 import '../profile/profile_screen.dart';
+import '../favorite/favorite_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   final User? user;
@@ -20,12 +21,30 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
-
-  final TextEditingController _searchController = TextEditingController();
+  int _favoriteRefreshKey = 0;
+  int _exploreRefreshKey = 0;
+  String? _initialExploreCategory;
 
   List<City> _cities = [];
   bool _isLoading = true;
   String? _errorMessage;
+
+  void _openCategory(String categoryName) {
+    final categoryMap = {
+      'Alam': 'Alam & Pegunungan',
+      'Pantai': 'Pantai & Bahari',
+      'Budaya': 'Budaya & Sejarah',
+      'Kuliner': 'Kuliner',
+      'Hiburan': 'Hiburan & Rekreasi',
+      'Religi': 'Religi',
+    };
+
+    setState(() {
+      _selectedIndex = 1;
+      _initialExploreCategory = categoryMap[categoryName];
+      _exploreRefreshKey++;
+    });
+  }
 
   final List<Map<String, dynamic>> categories = [
     {
@@ -74,7 +93,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   void dispose() {
-    _searchController.dispose();
     super.dispose();
   }
 
@@ -103,15 +121,6 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  List<City> get _filteredCities {
-    final query = _searchController.text.toLowerCase().trim();
-
-    return _cities.where((city) {
-      return city.cityName.toLowerCase().contains(query) ||
-          city.province.toLowerCase().contains(query);
-    }).toList();
-  }
-
   void _openTravelPreferences(City city) {
     Navigator.push(
       context,
@@ -132,18 +141,13 @@ class _HomeScreenState extends State<HomeScreen> {
     _openTravelPreferences(selectedCity);
   }
 
-  void _showComingSoon(String feature) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('$feature sedang dikembangkan.'),
-        duration: const Duration(seconds: 1),
-      ),
-    );
-  }
-
   void _onNavigationTap(int index) {
     setState(() {
       _selectedIndex = index;
+
+      if (index == 2) {
+        _favoriteRefreshKey++;
+      }
     });
   }
 
@@ -303,7 +307,7 @@ class _HomeScreenState extends State<HomeScreen> {
       );
     }
 
-    final cities = _filteredCities;
+    final cities = _cities;
 
     if (cities.isEmpty) {
       return const Padding(
@@ -320,30 +324,6 @@ class _HomeScreenState extends State<HomeScreen> {
         itemBuilder: (context, index) {
           return _buildCityCard(cities[index]);
         },
-      ),
-    );
-  }
-
-  Widget _buildFavoritePlaceholder() {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        backgroundColor: AppColors.background,
-        elevation: 0,
-        title: const Text(
-          'My Favorites',
-          style: TextStyle(
-            color: AppColors.darkGreen,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ),
-      body: const Center(
-        child: Text(
-          'Favorite sedang dikembangkan.',
-          style: TextStyle(color: AppColors.secondaryText),
-        ),
       ),
     );
   }
@@ -385,153 +365,69 @@ class _HomeScreenState extends State<HomeScreen> {
                     ],
                   ),
 
-                  const SizedBox(height: 25),
+                  const SizedBox(height: 22),
 
-                  // SEARCH BAR
-                  Container(
-                    decoration: BoxDecoration(
-                      color: AppColors.white,
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: AppColors.border),
-                    ),
-                    child: TextField(
-                      controller: _searchController,
-                      onChanged: (_) => setState(() {}),
-                      decoration: InputDecoration(
-                        hintText: 'Cari kota atau provinsi...',
-                        hintStyle: const TextStyle(
-                          color: AppColors.grey,
-                          fontSize: 14,
-                        ),
-                        prefixIcon: const Icon(
-                          Icons.search_rounded,
-                          color: AppColors.secondaryText,
-                        ),
-                        suffixIcon: IconButton(
-                          icon: const Icon(
-                            Icons.clear_rounded,
-                            color: AppColors.orange,
-                          ),
-                          onPressed: () {
-                            _searchController.clear();
-                            setState(() {});
-                          },
-                        ),
-                        border: InputBorder.none,
-                        contentPadding: const EdgeInsets.symmetric(
-                          vertical: 16,
-                        ),
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 28),
-
-                  // CATEGORIES
-                  _sectionTitle('Explore Categories'),
-                  const SizedBox(height: 14),
-
-                  GridView.builder(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: categories.length,
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 3,
-                          mainAxisSpacing: 12,
-                          crossAxisSpacing: 12,
-                          childAspectRatio: 1.15,
-                        ),
-                    itemBuilder: (context, index) {
-                      final category = categories[index];
-
-                      return InkWell(
-                        borderRadius: BorderRadius.circular(16),
-                        onTap: () =>
-                            _showComingSoon('Kategori ${category['name']}'),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: AppColors.white,
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: AppColors.border),
-                          ),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Container(
-                                width: 46,
-                                height: 46,
-                                decoration: BoxDecoration(
-                                  color: category['color'] as Color,
-                                  borderRadius: BorderRadius.circular(14),
-                                ),
-                                child: Icon(
-                                  category['icon'] as IconData,
-                                  color: category['iconColor'] as Color,
-                                  size: 25,
-                                ),
-                              ),
-                              const SizedBox(height: 8),
-                              Text(
-                                category['name'] as String,
-                                style: const TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w600,
-                                  color: AppColors.darkGreen,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-
-                  const SizedBox(height: 25),
-
-                  // FEATURE HIGHLIGHT
+                  // SMART TRAVEL FEATURE
                   Container(
                     width: double.infinity,
-                    padding: const EdgeInsets.all(19),
+                    padding: const EdgeInsets.all(18),
                     decoration: BoxDecoration(
                       gradient: const LinearGradient(
-                        colors: [Color(0xFFFFF0E6), Color(0xFFFFF8F1)],
+                        colors: [Color(0xFFFCE4D5), Color(0xFFFFF0E7)],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ),
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: BorderRadius.circular(22),
+                      border: Border.all(color: const Color(0xFFF5D5C2)),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // LABEL
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 11,
-                            vertical: 6,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColors.white,
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          child: const Text(
-                            '✦ SMART TRAVEL',
-                            style: TextStyle(
-                              color: AppColors.orange,
-                              fontSize: 10,
-                              fontWeight: FontWeight.bold,
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 11,
+                                vertical: 7,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppColors.white,
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                              child: const Text(
+                                '✦ SMART TRAVEL',
+                                style: TextStyle(
+                                  color: AppColors.orange,
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.bold,
+                                  letterSpacing: 0.5,
+                                ),
+                              ),
                             ),
-                          ),
+                            Container(
+                              width: 55,
+                              height: 55,
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFFFD8C3),
+                                borderRadius: BorderRadius.circular(18),
+                              ),
+                              child: const Icon(
+                                Icons.explore_rounded,
+                                color: AppColors.orange,
+                                size: 34,
+                              ),
+                            ),
+                          ],
                         ),
 
                         const SizedBox(height: 15),
 
-                        // TITLE
                         const Text(
                           'Your Next Adventure Starts Here!',
                           style: TextStyle(
                             fontSize: 18,
-                            height: 1.4,
+                            height: 1.35,
                             fontWeight: FontWeight.bold,
                             color: AppColors.darkGreen,
                           ),
@@ -539,7 +435,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
                         const SizedBox(height: 7),
 
-                        // DESCRIPTION
                         const Text(
                           'Temukan destinasi yang sesuai dengan '
                           'budget, durasi, dan minat perjalananmu.',
@@ -550,11 +445,10 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                         ),
 
-                        const SizedBox(height: 16),
+                        const SizedBox(height: 17),
 
-                        // BUTTON
                         SizedBox(
-                          height: 43,
+                          height: 44,
                           child: ElevatedButton.icon(
                             onPressed: _openChooseCity,
                             icon: const Icon(
@@ -573,7 +467,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               foregroundColor: AppColors.white,
                               elevation: 0,
                               padding: const EdgeInsets.symmetric(
-                                horizontal: 16,
+                                horizontal: 17,
                               ),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12),
@@ -585,7 +479,68 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
 
-                  const SizedBox(height: 27),
+                  const SizedBox(height: 28),
+
+                  // EXPLORE CATEGORIES
+                  _sectionTitle('Explore Categories'),
+                  const SizedBox(height: 14),
+
+                  GridView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: categories.length,
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 3,
+                          mainAxisSpacing: 12,
+                          crossAxisSpacing: 12,
+                          childAspectRatio: 1.05,
+                        ),
+                    itemBuilder: (context, index) {
+                      final category = categories[index];
+
+                      return InkWell(
+                        borderRadius: BorderRadius.circular(17),
+                        onTap: () => _openCategory(category['name'] as String),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: AppColors.white,
+                            borderRadius: BorderRadius.circular(17),
+                            border: Border.all(color: AppColors.border),
+                          ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Container(
+                                width: 48,
+                                height: 48,
+                                decoration: BoxDecoration(
+                                  color: category['color'] as Color,
+                                  borderRadius: BorderRadius.circular(15),
+                                ),
+                                child: Icon(
+                                  category['icon'] as IconData,
+                                  color: category['iconColor'] as Color,
+                                  size: 26,
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                category['name'] as String,
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.darkGreen,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+
+                  const SizedBox(height: 28),
 
                   // POPULAR CITIES
                   _sectionTitle('Popular Cities', onSeeAll: _openChooseCity),
@@ -601,10 +556,13 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
 
           // EXPLORE
-          const ExploreScreen(),
+          ExploreScreen(
+            key: ValueKey(_exploreRefreshKey),
+            initialCategory: _initialExploreCategory,
+          ),
 
-          // FAVORITE (placeholder sementara)
-          _buildFavoritePlaceholder(),
+          // FAVORITE
+          FavoriteScreen(key: ValueKey(_favoriteRefreshKey)),
 
           // PROFILE
           const ProfileScreen(),
@@ -629,8 +587,8 @@ class _HomeScreenState extends State<HomeScreen> {
             label: 'Explore',
           ),
           NavigationDestination(
-            icon: Icon(Icons.favorite_border_rounded),
-            selectedIcon: Icon(Icons.favorite_rounded, color: AppColors.orange),
+            icon: Icon(Icons.bookmark_border_rounded),
+            selectedIcon: Icon(Icons.bookmark_rounded, color: AppColors.orange),
             label: 'Favorite',
           ),
           NavigationDestination(

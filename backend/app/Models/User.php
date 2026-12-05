@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable; 
 
+
 use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
@@ -20,7 +21,18 @@ class User extends Authenticatable
 public function recommendationHistories(): HasMany
 {
     return $this->hasMany(RecommendationHistory::class);
+} 
+
+// Satu user dapat memiliki banyak favorite
+public function favorites(): HasMany
+{
+    return $this->hasMany(Favorite::class);
 }
+public function savedTrips(): HasMany
+{
+    return $this->hasMany(SavedTrip::class);
+}
+
 
     /**
      * The attributes that are mass assignable.

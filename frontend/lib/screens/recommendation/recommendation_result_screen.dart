@@ -4,16 +4,91 @@ import '../../models/recommendation.dart';
 import '../../models/destination.dart';
 import '../../theme/app_colors.dart';
 import '../destination/destination_detail_screen.dart';
+import '../../services/api_service.dart';
 
-class RecommendationResultScreen extends StatelessWidget {
+class RecommendationResultScreen extends StatefulWidget {
   final List<Recommendation> recommendations;
   final String cityName;
+  final List<String> selectedCategories;
 
   const RecommendationResultScreen({
     super.key,
     required this.recommendations,
     required this.cityName,
+    required this.selectedCategories,
   });
+
+  @override
+  State<RecommendationResultScreen> createState() =>
+      _RecommendationResultScreenState();
+}
+
+class _RecommendationResultScreenState
+    extends State<RecommendationResultScreen> {
+  bool _isSavingTrip = false;
+
+  Future<void> _saveTrip() async {
+    if (_isSavingTrip) return;
+
+    setState(() {
+      _isSavingTrip = true;
+    });
+
+    try {
+      final recommendation = widget.recommendations.first;
+      final budget = recommendation.budgetSummary;
+      final itinerary = recommendation.itinerary
+          .map((day) => Map<String, dynamic>.from(day))
+          .toList();
+
+      debugPrint('========== CEK DATA ITINERARY ==========');
+
+      for (final day in itinerary) {
+        debugPrint('DAY DATA: $day');
+
+        final destinations = day['destinations'] as List? ?? [];
+
+        for (final destination in destinations) {
+          debugPrint('DESTINATION DATA: $destination');
+        }
+      }
+
+      debugPrint('========================================');
+
+      await ApiService.saveTrip(
+        tripName: '${widget.cityName} Trip',
+        cityName: widget.cityName,
+        budgetLevel: budget['budget_level']?.toString() ?? '',
+        durationDays: (budget['duration_days'] as num?)?.toInt() ?? 1,
+        selectedCategories: widget.selectedCategories,
+        itinerary: itinerary,
+      );
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Perjalanan berhasil disimpan!'),
+          backgroundColor: AppColors.darkGreen,
+        ),
+      );
+    } catch (e) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Gagal menyimpan perjalanan: $e'),
+          backgroundColor: Colors.red,
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isSavingTrip = false;
+        });
+      }
+    }
+  }
 
   String _formatRupiah(int value) {
     final text = value.toString();
@@ -32,18 +107,44 @@ class RecommendationResultScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (recommendations.isEmpty) {
+    if (widget.recommendations.isEmpty) {
       return Scaffold(
         backgroundColor: AppColors.background,
         appBar: AppBar(
           title: const Text('Your Recommendations'),
-          backgroundColor: AppColors.background,
+          backgroundColor: AppColors.white,
+          foregroundColor: AppColors.darkGreen,
+          elevation: 0,
         ),
-        body: const Center(child: Text('Belum ada rekomendasi perjalanan.')),
+        body: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Text('Belum ada rekomendasi perjalanan.'),
+              const SizedBox(height: 24),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton(
+                  onPressed: () {
+                    Navigator.popUntil(context, (route) => route.isFirst);
+                  },
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppColors.darkGreen,
+                    side: const BorderSide(color: AppColors.darkGreen),
+                    shape: const StadiumBorder(),
+                    padding: const EdgeInsets.symmetric(vertical: 15),
+                  ),
+                  child: const Text('Home'),
+                ),
+              ),
+            ],
+          ),
+        ),
       );
     }
 
-    final recommendation = recommendations.first;
+    final recommendation = widget.recommendations.first;
     final budget = recommendation.budgetSummary;
     final itinerary = recommendation.itinerary;
 
@@ -55,20 +156,30 @@ class RecommendationResultScreen extends StatelessWidget {
     );
 
     final remainingBudget = totalBudget - totalSpent;
+    final double progress = totalBudget > 0
+        ? (totalSpent / totalBudget).clamp(0.0, 1.0).toDouble()
+        : 0.0;
 
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: const Text('Your Recommendations'),
-        backgroundColor: AppColors.background,
+        title: const Text(
+          'Your Recommendations',
+          style: TextStyle(fontWeight: FontWeight.w600, fontSize: 17),
+        ),
+        backgroundColor: AppColors.white,
         foregroundColor: AppColors.darkGreen,
         elevation: 0,
+        scrolledUnderElevation: 0,
+        shape: const Border(
+          bottom: BorderSide(color: Color(0xFFE6DDD2), width: 1),
+        ),
       ),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
           Text(
-            'Discover $cityName!',
+            'Discover ${widget.cityName}!',
             style: const TextStyle(
               fontSize: 23,
               fontWeight: FontWeight.bold,
@@ -116,29 +227,73 @@ class RecommendationResultScreen extends StatelessWidget {
             );
           }),
 
-          const SizedBox(height: 20),
+          const SizedBox(height: 8),
 
           _buildAlternativeSection(
             context,
-            'ALTERNATIF KATEGORI',
-            'Pilihan destinasi dengan minat berbeda.',
             recommendation.categoryAlternatives,
-          ),
-
-          const SizedBox(height: 16),
-
-          _buildAlternativeSection(
-            context,
-            'ALTERNATIF BUDGET',
-            'Pilihan destinasi dengan anggaran berbeda.',
             recommendation.budgetAlternatives,
           ),
 
           const SizedBox(height: 24),
 
-          _buildTripSummary(totalSpent, totalBudget, remainingBudget),
+          _buildTripSummary(totalSpent, totalBudget, remainingBudget, progress),
 
-          const SizedBox(height: 25),
+          const SizedBox(height: 22),
+
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton.icon(
+              onPressed: _isSavingTrip ? null : _saveTrip,
+              icon: _isSavingTrip
+                  ? const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: Colors.white,
+                      ),
+                    )
+                  : const Icon(Icons.bookmark_rounded),
+              label: Text(
+                _isSavingTrip ? 'Menyimpan...' : 'Simpan Perjalanan',
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.orange,
+                foregroundColor: AppColors.white,
+                disabledBackgroundColor: AppColors.orange.withValues(
+                  alpha: 0.6,
+                ),
+                shape: const StadiumBorder(),
+                padding: const EdgeInsets.symmetric(vertical: 15),
+                elevation: 0,
+              ),
+            ),
+          ),
+
+          const SizedBox(height: 12),
+
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton(
+              onPressed: () {
+                Navigator.popUntil(context, (route) => route.isFirst);
+              },
+              style: OutlinedButton.styleFrom(
+                foregroundColor: AppColors.darkGreen,
+                side: const BorderSide(color: AppColors.darkGreen),
+                shape: const StadiumBorder(),
+                padding: const EdgeInsets.symmetric(vertical: 15),
+              ),
+              child: const Text(
+                'Home',
+                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+              ),
+            ),
+          ),
+
+          const SizedBox(height: 12),
         ],
       ),
     );
@@ -146,11 +301,8 @@ class RecommendationResultScreen extends StatelessWidget {
 
   Widget _buildBudgetHeader(Map<String, dynamic> budget) {
     final dailyMin = (budget['daily_budget_min_rp'] as num?)?.toInt() ?? 0;
-
     final dailyMax = (budget['daily_budget_max_rp'] as num?)?.toInt() ?? 0;
-
     final duration = (budget['duration_days'] as num?)?.toInt() ?? 1;
-
     final level = budget['budget_level']?.toString() ?? '-';
 
     return Container(
@@ -212,23 +364,13 @@ class RecommendationResultScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'HARI $dayNumber',
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.darkGreen,
-                ),
-              ),
-              const Icon(
-                Icons.calendar_today_outlined,
-                color: AppColors.orange,
-                size: 18,
-              ),
-            ],
+          Text(
+            'HARI $dayNumber',
+            style: const TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+              color: AppColors.darkGreen,
+            ),
           ),
           const SizedBox(height: 14),
 
@@ -268,22 +410,7 @@ class RecommendationResultScreen extends StatelessWidget {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(11),
-                      child: SizedBox(
-                        width: 88,
-                        height: 88,
-                        child:
-                            destination.imageUrl != null &&
-                                destination.imageUrl!.isNotEmpty
-                            ? Image.network(
-                                destination.imageUrl!,
-                                fit: BoxFit.cover,
-                                errorBuilder: (_, _, _) => _imagePlaceholder(),
-                              )
-                            : _imagePlaceholder(),
-                      ),
-                    ),
+                    _buildCategoryIcon(destination.categories),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(
@@ -344,7 +471,6 @@ class RecommendationResultScreen extends StatelessWidget {
 
           const Divider(color: AppColors.border),
           const SizedBox(height: 5),
-
           _summaryRow('Total Hari $dayNumber', _formatRupiah(dailyCost)),
           const SizedBox(height: 6),
           _summaryRow('Batas anggaran harian', _formatRupiah(dailyLimit)),
@@ -353,11 +479,56 @@ class RecommendationResultScreen extends StatelessWidget {
     );
   }
 
+  Widget _buildCategoryIcon(List<String> categories) {
+    final category = categories.isNotEmpty
+        ? categories.first.toLowerCase()
+        : '';
+
+    IconData icon;
+    Color background;
+    Color iconColor;
+
+    if (category.contains('alam')) {
+      icon = Icons.terrain_rounded;
+      background = const Color(0xFFE5EFE6);
+      iconColor = const Color(0xFF71947D);
+    } else if (category.contains('pantai')) {
+      icon = Icons.beach_access_rounded;
+      background = const Color(0xFFE6EFF8);
+      iconColor = const Color(0xFF6397B5);
+    } else if (category.contains('budaya')) {
+      icon = Icons.account_balance_rounded;
+      background = const Color(0xFFF9EFE3);
+      iconColor = const Color(0xFFB58B5B);
+    } else if (category.contains('kuliner')) {
+      icon = Icons.restaurant_rounded;
+      background = const Color(0xFFFFF0E7);
+      iconColor = AppColors.orange;
+    } else if (category.contains('hiburan')) {
+      icon = Icons.attractions_rounded;
+      background = const Color(0xFFF1EBF7);
+      iconColor = const Color(0xFF9476B5);
+    } else {
+      icon = Icons.mosque_rounded;
+      background = const Color(0xFFFFF5D9);
+      iconColor = const Color(0xFFB69A42);
+    }
+
+    return Container(
+      width: 52,
+      height: 52,
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Icon(icon, color: iconColor, size: 27),
+    );
+  }
+
   Widget _buildAlternativeSection(
     BuildContext context,
-    String title,
-    String subtitle,
-    List<Destination> destinations,
+    List<Destination> categoryAlternatives,
+    List<Destination> budgetAlternatives,
   ) {
     return Container(
       padding: const EdgeInsets.all(15),
@@ -369,61 +540,123 @@ class RecommendationResultScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            title,
-            style: const TextStyle(
+          const Text(
+            'ALTERNATIF',
+            style: TextStyle(
               fontWeight: FontWeight.bold,
               color: AppColors.darkGreen,
               fontSize: 14,
             ),
           ),
           const SizedBox(height: 5),
-          Text(
-            subtitle,
-            style: const TextStyle(
-              fontSize: 11,
-              color: AppColors.secondaryText,
-            ),
+          const Text(
+            'Pilihan destinasi lainnya yang bisa kamu pertimbangkan.',
+            style: TextStyle(fontSize: 11, color: AppColors.secondaryText),
           ),
-          const SizedBox(height: 12),
 
-          if (destinations.isEmpty)
-            const Text(
-              'Tidak ada alternatif tersedia.',
-              style: TextStyle(fontSize: 12, color: AppColors.secondaryText),
+          if (categoryAlternatives.isEmpty && budgetAlternatives.isEmpty)
+            const Padding(
+              padding: EdgeInsets.only(top: 12),
+              child: Text(
+                'Tidak ada alternatif tersedia.',
+                style: TextStyle(fontSize: 12, color: AppColors.secondaryText),
+              ),
             ),
 
-          ...destinations.map((destination) {
-            return ListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(
-                destination.destinationName,
-                style: const TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.darkGreen,
-                ),
-              ),
-              subtitle: Text(
-                destination.categories.join(', '),
-                style: const TextStyle(fontSize: 11),
-              ),
-              trailing: const Icon(
-                Icons.chevron_right,
-                color: AppColors.orange,
-              ),
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) =>
-                        DestinationDetailScreen(destination: destination),
-                  ),
-                );
-              },
-            );
-          }),
+          if (categoryAlternatives.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            _buildAlternativeLabel(
+              'ALTERNATIF KATEGORI',
+              const Color(0xFFE6EFF8),
+              const Color(0xFF6397B5),
+            ),
+            const SizedBox(height: 8),
+            ...categoryAlternatives.map(
+              (destination) => _buildAlternativeItem(context, destination),
+            ),
+          ],
+
+          if (budgetAlternatives.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            _buildAlternativeLabel(
+              'ALTERNATIF BUDGET',
+              const Color(0xFFFFF0E7),
+              AppColors.orange,
+            ),
+            const SizedBox(height: 8),
+            ...budgetAlternatives.map(
+              (destination) => _buildAlternativeItem(context, destination),
+            ),
+          ],
         ],
+      ),
+    );
+  }
+
+  Widget _buildAlternativeLabel(
+    String label,
+    Color background,
+    Color foreground,
+  ) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(
+          fontSize: 10,
+          fontWeight: FontWeight.bold,
+          color: foreground,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildAlternativeItem(BuildContext context, Destination destination) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(10),
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => DestinationDetailScreen(destination: destination),
+          ),
+        );
+      },
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 9),
+        child: Row(
+          children: [
+            _buildCategoryIcon(destination.categories),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    destination.destinationName,
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.darkGreen,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    destination.categories.join(', '),
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: AppColors.secondaryText,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -432,48 +665,85 @@ class RecommendationResultScreen extends StatelessWidget {
     int totalSpent,
     int totalBudget,
     int remainingBudget,
+    double progress,
   ) {
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: AppColors.darkGreen,
+        color: Colors.white,
         borderRadius: BorderRadius.circular(17),
+        border: Border.all(color: const Color(0xFFE6DDD2), width: 1),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          Row(
+            children: [
+              Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFFF0E7),
+                  borderRadius: BorderRadius.circular(11),
+                ),
+                child: const Icon(
+                  Icons.receipt_long_rounded,
+                  color: AppColors.orange,
+                  size: 21,
+                ),
+              ),
+              const SizedBox(width: 10),
+              const Text(
+                'RINGKASAN PERJALANAN',
+                style: TextStyle(
+                  color: AppColors.darkGreen,
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 18),
+
           const Text(
-            'RINGKASAN PERJALANAN',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 14,
+            'Total estimasi biaya',
+            style: TextStyle(fontSize: 12, color: AppColors.secondaryText),
+          ),
+          const SizedBox(height: 5),
+          Text(
+            _formatRupiah(totalSpent),
+            style: const TextStyle(
+              fontSize: 23,
               fontWeight: FontWeight.bold,
+              color: AppColors.darkGreen,
             ),
           ),
-          const SizedBox(height: 16),
-          _summaryRow(
-            'Total estimasi biaya',
-            _formatRupiah(totalSpent),
-            light: true,
-          ),
-          const SizedBox(height: 10),
-          _summaryRow(
-            'Batas total budget',
-            _formatRupiah(totalBudget),
-            light: true,
-          ),
-          const Divider(color: Colors.white30, height: 22),
+
+          const SizedBox(height: 17),
+          _summaryRow('Batas total budget', _formatRupiah(totalBudget)),
+          const SizedBox(height: 12),
           _summaryRow(
             'Sisa budget',
             _formatRupiah(remainingBudget),
-            light: true,
+            valueColor: AppColors.orange,
             bold: true,
+          ),
+
+          const SizedBox(height: 16),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(10),
+            child: LinearProgressIndicator(
+              value: progress,
+              minHeight: 8,
+              backgroundColor: const Color(0xFFF3E9DF),
+              valueColor: const AlwaysStoppedAnimation<Color>(AppColors.orange),
+            ),
           ),
           const SizedBox(height: 9),
           const Text(
             'Alternatif destinasi tidak termasuk dalam total biaya '
             'sebelum dipilih.',
-            style: TextStyle(fontSize: 10, color: Colors.white70),
+            style: TextStyle(fontSize: 10, color: AppColors.secondaryText),
           ),
         ],
       ),
@@ -483,8 +753,8 @@ class RecommendationResultScreen extends StatelessWidget {
   Widget _summaryRow(
     String label,
     String value, {
-    bool light = false,
     bool bold = false,
+    Color? valueColor,
   }) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -494,7 +764,7 @@ class RecommendationResultScreen extends StatelessWidget {
             label,
             style: TextStyle(
               fontSize: 12,
-              color: light ? Colors.white70 : AppColors.secondaryText,
+              color: AppColors.secondaryText,
               fontWeight: bold ? FontWeight.bold : FontWeight.normal,
             ),
           ),
@@ -506,21 +776,12 @@ class RecommendationResultScreen extends StatelessWidget {
             textAlign: TextAlign.end,
             style: TextStyle(
               fontSize: 12,
-              color: light ? Colors.white : AppColors.darkGreen,
+              color: valueColor ?? AppColors.darkGreen,
               fontWeight: FontWeight.bold,
             ),
           ),
         ),
       ],
-    );
-  }
-
-  Widget _imagePlaceholder() {
-    return Container(
-      color: AppColors.softSage,
-      child: const Center(
-        child: Icon(Icons.landscape_rounded, color: AppColors.sage, size: 38),
-      ),
     );
   }
 }

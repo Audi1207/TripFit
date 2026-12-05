@@ -2,13 +2,94 @@ import 'package:flutter/material.dart';
 
 import '../../models/destination.dart';
 import '../../theme/app_colors.dart';
+import '../../services/api_service.dart';
 
 import 'package:url_launcher/url_launcher.dart';
 
-class DestinationDetailScreen extends StatelessWidget {
+class DestinationDetailScreen extends StatefulWidget {
   final Destination destination;
 
   const DestinationDetailScreen({super.key, required this.destination});
+
+  @override
+  State<DestinationDetailScreen> createState() =>
+      _DestinationDetailScreenState();
+}
+
+class _DestinationDetailScreenState extends State<DestinationDetailScreen> {
+  Destination get destination => widget.destination;
+
+  bool _isFavorite = false;
+  bool _isLoadingFavorite = true;
+  bool _isUpdatingFavorite = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _checkFavorite();
+  }
+
+  Future<void> _checkFavorite() async {
+    try {
+      final favorites = await ApiService.getFavorites();
+
+      if (!mounted) return;
+
+      setState(() {
+        _isFavorite = favorites.any((item) => item.id == destination.id);
+        _isLoadingFavorite = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+
+      setState(() {
+        _isLoadingFavorite = false;
+      });
+    }
+  }
+
+  Future<void> _toggleFavorite() async {
+    if (_isUpdatingFavorite) return;
+
+    setState(() {
+      _isUpdatingFavorite = true;
+    });
+
+    try {
+      if (_isFavorite) {
+        await ApiService.removeFavorite(destination.id);
+      } else {
+        await ApiService.addFavorite(destination.id);
+      }
+
+      if (!mounted) return;
+
+      setState(() {
+        _isFavorite = !_isFavorite;
+        _isUpdatingFavorite = false;
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            _isFavorite
+                ? 'Destinasi berhasil disimpan ke Favorite'
+                : 'Destinasi dihapus dari Favorite',
+          ),
+        ),
+      );
+    } catch (e) {
+      if (!mounted) return;
+
+      setState(() {
+        _isUpdatingFavorite = false;
+      });
+
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Gagal memperbarui Favorite: $e')));
+    }
+  }
 
   String _formatPrice(int? price) {
     if (price == null) return 'Belum tersedia';
@@ -81,30 +162,57 @@ class DestinationDetailScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // KATEGORI
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: destination.categories.map((category) {
-                  return Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 7,
+              // KATEGORI DAN BOOKMARK
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: destination.categories.map((category) {
+                        return Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 7,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.softOrange,
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Text(
+                            category,
+                            style: const TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.orange,
+                            ),
+                          ),
+                        );
+                      }).toList(),
                     ),
-                    decoration: BoxDecoration(
-                      color: AppColors.softOrange,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(
-                      category,
-                      style: const TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.orange,
-                      ),
-                    ),
-                  );
-                }).toList(),
+                  ),
+                  IconButton(
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(),
+                    onPressed: _isLoadingFavorite || _isUpdatingFavorite
+                        ? null
+                        : _toggleFavorite,
+                    icon: _isLoadingFavorite
+                        ? const SizedBox(
+                            width: 22,
+                            height: 22,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : Icon(
+                            _isFavorite
+                                ? Icons.bookmark_rounded
+                                : Icons.bookmark_border_rounded,
+                            color: AppColors.orange,
+                            size: 26,
+                          ),
+                  ),
+                ],
               ),
 
               const SizedBox(height: 16),

@@ -271,4 +271,211 @@ class ApiService {
       throw Exception('Gagal mengambil rekomendasi: $e');
     }
   }
+
+  // ==========================================
+  // FAVORITES
+  // ==========================================
+
+  // GET FAVORITES
+  static Future<List<Destination>> getFavorites() async {
+    final url = Uri.parse('$baseUrl/favorites');
+    final token = await AuthService.getToken();
+
+    if (token == null || token.isEmpty) {
+      throw Exception('Token autentikasi tidak ditemukan.');
+    }
+
+    final response = await http.get(
+      url,
+      headers: {'Accept': 'application/json', 'Authorization': 'Bearer $token'},
+    );
+
+    final jsonData = jsonDecode(response.body);
+
+    if (response.statusCode == 200 && jsonData['success'] == true) {
+      final List<dynamic> data = jsonData['data'];
+
+      return data.map((item) {
+        return Destination.fromJson(
+          Map<String, dynamic>.from(item['destination']),
+        );
+      }).toList();
+    }
+
+    throw Exception(jsonData['message'] ?? 'Gagal mengambil favorite.');
+  }
+
+  // ADD FAVORITE
+  static Future<void> addFavorite(int destinationId) async {
+    final url = Uri.parse('$baseUrl/favorites');
+    final token = await AuthService.getToken();
+
+    if (token == null || token.isEmpty) {
+      throw Exception('Token autentikasi tidak ditemukan.');
+    }
+
+    final response = await http.post(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+      body: jsonEncode({'destination_id': destinationId}),
+    );
+
+    final jsonData = jsonDecode(response.body);
+
+    if (response.statusCode == 201 && jsonData['success'] == true) {
+      return;
+    }
+
+    throw Exception(jsonData['message'] ?? 'Gagal menyimpan favorite.');
+  }
+
+  // REMOVE FAVORITE
+  static Future<void> removeFavorite(int destinationId) async {
+    final url = Uri.parse('$baseUrl/favorites/$destinationId');
+    final token = await AuthService.getToken();
+
+    if (token == null || token.isEmpty) {
+      throw Exception('Token autentikasi tidak ditemukan.');
+    }
+
+    final response = await http.delete(
+      url,
+      headers: {'Accept': 'application/json', 'Authorization': 'Bearer $token'},
+    );
+
+    final jsonData = jsonDecode(response.body);
+
+    if (response.statusCode == 200 && jsonData['success'] == true) {
+      return;
+    }
+
+    throw Exception(jsonData['message'] ?? 'Gagal menghapus favorite.');
+  }
+
+  // ==========================================
+  // SAVED TRIPS
+  // ==========================================
+
+  // GET SAVED TRIPS
+  static Future<List<Map<String, dynamic>>> getSavedTrips() async {
+    final url = Uri.parse('$baseUrl/saved-trips');
+    final token = await AuthService.getToken();
+
+    if (token == null || token.isEmpty) {
+      throw Exception('Token autentikasi tidak ditemukan.');
+    }
+
+    final response = await http.get(
+      url,
+      headers: {'Accept': 'application/json', 'Authorization': 'Bearer $token'},
+    );
+
+    final jsonData = jsonDecode(response.body);
+
+    if (response.statusCode == 200) {
+      final List<dynamic> data = jsonData['data'];
+
+      return data.map((item) => Map<String, dynamic>.from(item)).toList();
+    }
+
+    throw Exception(
+      jsonData['message'] ?? 'Gagal mengambil perjalanan tersimpan.',
+    );
+  }
+
+  // SAVE COMPLETE RECOMMENDATION
+  static Future<Map<String, dynamic>> saveTrip({
+    required String tripName,
+    required String cityName,
+    required String budgetLevel,
+    required int durationDays,
+    required List<String> selectedCategories,
+    required List<Map<String, dynamic>> itinerary,
+  }) async {
+    final url = Uri.parse('$baseUrl/saved-trips');
+    final token = await AuthService.getToken();
+
+    if (token == null || token.isEmpty) {
+      throw Exception('Token autentikasi tidak ditemukan.');
+    }
+
+    final response = await http.post(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+      body: jsonEncode({
+        'trip_name': tripName,
+        'city_name': cityName,
+        'budget_level': budgetLevel,
+        'duration_days': durationDays,
+        'selected_categories': selectedCategories,
+        'itinerary': itinerary,
+      }),
+    );
+
+    final jsonData = jsonDecode(response.body);
+
+    if (response.statusCode == 201) {
+      return Map<String, dynamic>.from(jsonData['data']);
+    }
+
+    throw Exception(jsonData['message'] ?? 'Gagal menyimpan perjalanan.');
+  }
+
+  // GET SAVED TRIP DETAIL
+  static Future<Map<String, dynamic>> getSavedTripDetail(int tripId) async {
+    final url = Uri.parse('$baseUrl/saved-trips/$tripId');
+    final token = await AuthService.getToken();
+
+    if (token == null || token.isEmpty) {
+      throw Exception('Token autentikasi tidak ditemukan.');
+    }
+
+    final response = await http.get(
+      url,
+      headers: {'Accept': 'application/json', 'Authorization': 'Bearer $token'},
+    );
+
+    final jsonData = jsonDecode(response.body);
+
+    if (response.statusCode == 200) {
+      return Map<String, dynamic>.from(jsonData['data']);
+    }
+
+    throw Exception(
+      jsonData['message'] ?? 'Gagal mengambil detail perjalanan.',
+    );
+  }
+
+  // DELETE SAVED TRIP
+  static Future<void> deleteSavedTrip(int tripId) async {
+    final url = Uri.parse('$baseUrl/saved-trips/$tripId');
+    final token = await AuthService.getToken();
+
+    if (token == null || token.isEmpty) {
+      throw Exception('Token autentikasi tidak ditemukan.');
+    }
+
+    final response = await http.delete(
+      url,
+      headers: {'Accept': 'application/json', 'Authorization': 'Bearer $token'},
+    );
+
+    final jsonData = jsonDecode(response.body);
+
+    if (response.statusCode == 200) {
+      return;
+    }
+
+    throw Exception(
+      jsonData['message'] ?? 'Gagal menghapus perjalanan tersimpan.',
+    );
+  }
 }
