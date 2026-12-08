@@ -29,7 +29,7 @@ The application uses the **K-Nearest Neighbors (KNN)** algorithm to provide pers
 |---|---|
 | Frontend | Flutter |
 | Backend | Laravel REST API |
-| Database | MySQL |
+| Database | HeidiSQl |
 | Recommendation Algorithm | K-Nearest Neighbors (KNN) |
 | Version Control | Git & GitHub |
 
