@@ -18,12 +18,12 @@
 
 | Bagian | Teknologi |
 |---|---|
-| 📱 Mobile Frontend | Flutter (Dart) |
-| ⚙️ Backend | Laravel (PHP) |
-| 🗄️ Database | MySQL |
-| 🧪 API Testing | Postman |
-| 🔧 Database Management | HeidiSQL |
-| 🌍 Peta | OpenStreetMap |
+| Mobile Frontend | Flutter (Dart) |
+| Backend | Laravel (PHP) |
+| Database | MySQL |
+| API Testing | Postman |
+| Database Management | HeidiSQL |
+| Peta | OpenStreetMap |
 
 ## 🧠 Metode Rekomendasi
 
@@ -31,28 +31,28 @@ TripFit menerapkan pendekatan **Content-Based Recommendation** dengan representa
 
 Alur rekomendasi:
 
-1. 🧩 Kategori pilihan pengguna dan kategori setiap destinasi diubah menjadi vektor biner (*One-Hot Encoding*).
-2. 📐 Sistem menghitung jarak Euclidean antara vektor preferensi pengguna dan vektor setiap destinasi di kota yang dipilih.
-3. 📊 Destinasi diurutkan berdasarkan jarak terkecil. Jika jarak sama, sistem mempertimbangkan rating, kemudian estimasi biaya.
-4. 🎯 Sistem membedakan rekomendasi utama dan alternatif kategori, serta menyediakan alternatif anggaran jika biaya destinasi melebihi batas harian.
-5. 🗓️ Itinerary disusun dengan memilih destinasi secara berurutan berdasarkan ketersediaan kandidat dan sisa anggaran harian.
+1. Kategori pilihan pengguna dan kategori setiap destinasi diubah menjadi vektor biner (*One-Hot Encoding*).
+2. Sistem menghitung jarak Euclidean antara vektor preferensi pengguna dan vektor setiap destinasi di kota yang dipilih.
+3. Destinasi diurutkan berdasarkan jarak terkecil. Jika jarak sama, sistem mempertimbangkan rating, kemudian estimasi biaya.
+4. Sistem membedakan rekomendasi utama dan alternatif kategori, serta menyediakan alternatif anggaran jika biaya destinasi melebihi batas harian.
+5. Itinerary disusun dengan memilih destinasi secara berurutan berdasarkan ketersediaan kandidat dan sisa anggaran harian.
 
 > **Catatan:** Mekanisme pemeringkatan TripFit memiliki kemiripan dengan prinsip K-Nearest Neighbors (KNN), yaitu memanfaatkan kedekatan jarak untuk menemukan destinasi yang paling dekat dengan preferensi pengguna. Namun, implementasinya bukan KNN klasik karena tidak menetapkan nilai *K* maupun melakukan voting kelas. Sistem menghitung jarak terhadap seluruh destinasi yang tersedia, kemudian mengurutkannya untuk memperoleh destinasi terdekat.
 
 ## 🏞️ Kategori Wisata
 
-- 🌄 Alam & Pegunungan
-- 🏖️ Pantai & Bahari
-- 🏛️ Budaya & Sejarah
-- 🍜 Kuliner
-- 🎡 Hiburan & Rekreasi
-- 🕌 Religi
+- Alam & Pegunungan
+- Pantai & Bahari
+- Budaya & Sejarah
+- Kuliner
+- Hiburan & Rekreasi
+- Religi
 
 ## 🚀 Menjalankan Project
 
 TripFit terdiri dari dua bagian, yaitu backend Laravel dan frontend Flutter.
 
-### 1. ⚙️ Backend
+### 1. Backend
 
 ```bash
 cd backend
@@ -70,7 +70,7 @@ php artisan serve
 
 > Sesuaikan proses migrasi dan seeding dengan konfigurasi database project.
 
-### 2. 📱 Frontend
+### 2. Frontend
 
 ```bash
 cd frontend
